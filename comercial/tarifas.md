@@ -53,13 +53,13 @@ Precio en cada paquete = precio cerrado de lanzamiento. IVA no incluido, salvo q
 > Perfecto, eso ayuda. El problema es que ahí no controlas qué aparece ni facilitas el contacto con un clic en tu ciudad/servicio. La web es tu casa: enlaza tu ficha y tu Instagram, aparece cuando buscan “reformas en [tu zona]” y convierte esa visita en llamada/WhatsApp. Maps e Instagram siguen, pero dejan de ser tu único escaparate.
 
 ### “Es caro”
-> Lo comparo con lo que cuesta un cliente: caza/clínica/reforma media deja 490–890 € en menos de un trabajo. Además aquí no hay cuota de hosting: 0 €/mes, solo pagas el dominio a tu nombre (~8–15 €/año). El pago es 50/50, sin permanencia. ¿Quieres que lo dejemos en Esencial y lo ampliamos luego si trae clientes?
+> Lo comparo con lo que cuesta un cliente: obra/clínica/reforma media deja 490–890 € en menos de un trabajo. Además aquí no hay cuota de hosting: 0 €/mes, solo pagas el dominio a tu nombre (~8–15 €/año). El pago es 50/50, sin permanencia. ¿Quieres que lo dejemos en Esencial y lo ampliamos luego si trae clientes?
 
 ### “Ahora no tengo tiempo”
 > No te lo quito: me pasas fotos y datos por WhatsApp/correo en una sola vez (15 minutos) y yo monto todo. Entrega en 5–7 días laborables desde que tengo el material. Tú solo apruebas 2 rondas. Si prefieres, lo dejamos reservado con el 50 % y eliges la semana.
 
 ### “¿Y si quiero cambiar algo luego?”
-> Puedes: cambios puntuales a 40 €/hora (temp. min. 20 €), o con Profesional + Mantenimiento anual tienes hasta 4 cambios menores al mes por 240 €/año. La web es estática y rápida: cambiar un texto, foto, horario o precio es una republicación, no una obra. Sin mantenimiento, la web sigue publicada a 0 €/mes.
+> Puedes: cambios puntuales a 40 €/hora (mínimo 20 €), o con Profesional + Mantenimiento anual tienes hasta 4 cambios menores al mes por 240 €/año. La web es estática y rápida: cambiar un texto, foto, horario o precio es una republicación, no una obra. Sin mantenimiento, la web sigue publicada a 0 €/mes.
 
 ### “Me lo pienso”
 > Claro. Para decidir bien, dime qué te frena: ¿precio, tiempo o no verlo claro? Si es encaje, te dejo la demo de tu sector para que la veas en el móvil. El precio de lanzamiento que hemos hablado lo mantengo 15 días y el dominio queda a tu nombre; si luego no encaja, no perdemos nada.
