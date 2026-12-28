@@ -2,6 +2,7 @@
 import content from '../../content.json';
 import '../styles/global.css';
 
+const DEMO_MODE = true;
 const { seo, hero, propuesta_valor, servicios, diferenciadores, zonas, resenas_destacadas, nota_media_google, num_resenas, faq, contacto, jsonLd } = content;
 const mailto = `mailto:${contacto.email}?subject=${encodeURIComponent('Solicitud de cita — Nea Interiorismo')}&body=${encodeURIComponent('Hola, quiero solicitar una cita en el estudio para hablar de mi proyecto de interiorismo/reforma.\n\nNombre:\nCiudad / zona:\nTipo de proyecto (vivienda o negocio):\n')}`;
 const imgs = {
@@ -18,12 +19,18 @@ const imgs = {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{seo.title}</title>
     <meta name="description" content={seo.description} />
+    {DEMO_MODE && <meta name="robots" content="noindex, nofollow" />}
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   </head>
   <body class="min-h-screen bg-marfil font-sans text-tinta antialiased">
+    {DEMO_MODE && (
+      <div class="bg-tinta px-5 py-2 text-center text-[11px] font-medium uppercase tracking-[0.14em] text-marfil/85 lg:py-2.5">
+        Propuesta de demostración temporal para Nea Interiorismo · No publicada
+      </div>
+    )}
     <header class="sticky top-0 z-30 border-b border-piedra bg-marfil/95 backdrop-blur">
       <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-4 lg:px-8">
         <a href="#top" class="font-serif text-xl tracking-wide">{jsonLd.name}</a>
@@ -199,6 +206,11 @@ const imgs = {
               <label class="block text-sm font-medium">Cuéntame qué necesitas y me pondré en contacto contigo lo antes posible. ¡Gracias! *
                 <textarea name="entry.1949795632" required rows="4" placeholder="Cuéntanos tu proyecto: vivienda o negocio, zona, cocina, baño, reforma integral…" class="mt-2 w-full min-w-0 rounded-[4px] border border-tinta/25 bg-marfil px-4 py-3 text-sm outline-none focus:border-bronce"></textarea>
               </label>
+              {DEMO_MODE && (
+                <p class="rounded-[4px] border border-bronce/40 bg-marfil px-4 py-3 text-[13px] leading-relaxed text-tinta/75" role="note">
+                  <span class="font-serif italic text-bronce">Simulación de demo:</span> al activar la web en vuestro dominio propio, este formulario enviará las solicitudes directamente a vuestro Google Form actual sin cambiar vuestro flujo de trabajo.
+                </p>
+              )}
               <p id="nea-form-error" class="hidden text-sm font-medium text-red-800" role="alert">Revisa los campos obligatorios marcados y vuelve a intentarlo.</p>
               <button type="submit" id="nea-form-btn" class="w-full rounded-full bg-tinta px-7 py-3.5 text-sm font-semibold text-marfil transition hover:bg-bronce sm:w-auto">Enviar solicitud de cita</button>
               <p class="text-xs text-tinta/55">Al enviar, tus datos se guardan en el formulario de contacto de Nea Interiorismo (Google Forms). <a href={contacto.formulario_url} target="_blank" rel="noopener noreferrer" class="underline decoration-bronce underline-offset-2">Abrir el formulario original</a> si prefieres hacerlo aparte.</p>
@@ -245,6 +257,16 @@ const imgs = {
           if(!form.reportValidity()){ err.classList.remove('hidden'); return; }
           err.classList.add('hidden');
           var btn=document.getElementById('nea-form-btn'); btn.disabled=true; btn.textContent='Enviando…';
+          var DEMO_MODE = true;
+          if (DEMO_MODE) {
+            setTimeout(function(){
+              form.classList.add('hidden');
+              var ok=document.getElementById('nea-form-ok'); ok.classList.remove('hidden');
+              var t=ok.querySelector('p'); if(t) t.textContent='Simulación de demo: tu solicitud no se ha enviado. Al activar la web en vuestro dominio propio, este formulario enviará las solicitudes directamente a vuestro Google Form actual sin cambiar vuestro flujo de trabajo.';
+              ok.scrollIntoView({behavior:'smooth',block:'center'});
+            }, 350);
+            return;
+          }
           fetch('https://docs.google.com/forms/d/1gfh2176ZZluZKVWLrttBjO09wJtWGXK8I3bZaa5Dmq8/formResponse',{method:'POST',mode:'no-cors',body:new FormData(form)})
             .then(function(){ form.classList.add('hidden'); var ok=document.getElementById('nea-form-ok'); ok.classList.remove('hidden'); ok.scrollIntoView({behavior:'smooth',block:'center'}); })
             .catch(function(){ btn.disabled=false; btn.textContent='Enviar solicitud de cita'; err.textContent='No se pudo enviar. Inténtalo de nuevo o escríbenos por email.'; err.classList.remove('hidden'); });
