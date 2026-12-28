@@ -1,0 +1,124 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Lead — Fábrica de Demos",
+  "description": "Datos de un negocio local a partir de los cuales se genera una demo web. Todos los campos son obligatorios salvo colores_preferidos.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "slug",
+    "nombre",
+    "nicho",
+    "ciudad",
+    "zona_servicio",
+    "telefono",
+    "whatsapp",
+    "email",
+    "direccion",
+    "horario",
+    "servicios",
+    "diferenciadores",
+    "resenas_destacadas",
+    "nota_media_google",
+    "num_resenas",
+    "notas_comerciales"
+  ],
+  "properties": {
+    "slug": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 60,
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+      "description": "Identificador estable. Nombre de la carpeta en demos/<slug>/."
+    },
+    "nombre": { "type": "string", "minLength": 1, "maxLength": 120 },
+    "nicho": { "type": "string", "enum": ["oficios", "clinica", "otro"] },
+    "ciudad": { "type": "string", "minLength": 1, "maxLength": 80 },
+    "zona_servicio": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "minLength": 1, "maxLength": 80 },
+      "description": "Localidades o zonas donde el negocio presta servicio."
+    },
+    "telefono": {
+      "type": "string",
+      "pattern": "^\\+?[0-9][0-9 ]{8,17}$",
+      "description": "Número de contacto, preferiblemente en formato internacional +34."
+    },
+    "whatsapp": {
+      "type": "string",
+      "pattern": "^\\+?[0-9][0-9 ]{8,17}$",
+      "description": "Número de WhatsApp. Al generar enlaces wa.me se usan solo los dígitos."
+    },
+    "email": { "type": "string", "format": "email" },
+    "direccion": { "$ref": "#/$defs/direccion" },
+    "horario": { "$ref": "#/$defs/horario" },
+    "servicios": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["nombre", "descripcion"],
+        "properties": {
+          "nombre": { "type": "string", "minLength": 1, "maxLength": 80 },
+          "descripcion": { "type": "string", "minLength": 1, "maxLength": 300 }
+        }
+      }
+    },
+    "diferenciadores": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "minLength": 1, "maxLength": 200 }
+    },
+    "resenas_destacadas": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["autor", "texto", "valoracion"],
+        "properties": {
+          "autor": { "type": "string", "minLength": 1, "maxLength": 80 },
+          "texto": { "type": "string", "minLength": 1, "maxLength": 500 },
+          "valoracion": { "type": "number", "minimum": 1, "maximum": 5 }
+        }
+      }
+    },
+    "nota_media_google": { "type": "number", "minimum": 0, "maximum": 5 },
+    "num_resenas": { "type": "integer", "minimum": 0 },
+    "colores_preferidos": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1, "maxLength": 40 },
+      "description": "Opcional. Preferiblemente códigos hex #RRGGBB."
+    },
+    "notas_comerciales": {
+      "type": "string",
+      "maxLength": 2000,
+      "description": "Contexto comercial para el Capitán: cliente ideal, objeciones, CTA prioritaria."
+    }
+  },
+  "$defs": {
+    "direccion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["calle", "codigo_postal", "ciudad", "provincia"],
+      "properties": {
+        "calle": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "codigo_postal": { "type": "string", "pattern": "^[0-9]{5}$" },
+        "ciudad": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "provincia": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "pais": { "type": "string", "default": "España" }
+      }
+    },
+    "horario": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["lunes_viernes", "sabados", "domingos_y_festivos"],
+      "properties": {
+        "lunes_viernes": { "type": "string", "minLength": 1, "maxLength": 40, "description": "Ej.: 08:30-19:30" },
+        "sabados": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "domingos_y_festivos": { "type": "string", "minLength": 1, "maxLength": 40, "description": "Ej.: Cerrado" }
+      }
+    }
+  }
+}
