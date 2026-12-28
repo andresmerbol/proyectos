@@ -1,0 +1,255 @@
+---
+import content from '../../content.json';
+import '../styles/global.css';
+
+const { seo, hero, propuesta_valor, servicios, diferenciadores, zonas, resenas_destacadas, nota_media_google, num_resenas, faq, contacto, jsonLd } = content;
+const mailto = `mailto:${contacto.email}?subject=${encodeURIComponent('Solicitud de cita — Nea Interiorismo')}&body=${encodeURIComponent('Hola, quiero solicitar una cita en el estudio para hablar de mi proyecto de interiorismo/reforma.\n\nNombre:\nCiudad / zona:\nTipo de proyecto (vivienda o negocio):\n')}`;
+const imgs = {
+  hero: 'https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?q=80&w=1600&auto=format&fit=crop',
+  cocina: 'https://images.unsplash.com/photo-1556912167-f556f1f39fdf?q=80&w=1200&auto=format&fit=crop',
+  bano: 'https://images.unsplash.com/photo-1620626011761-996317b8d101?q=80&w=1200&auto=format&fit=crop',
+  salita: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1600&auto=format&fit=crop',
+};
+---
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{seo.title}</title>
+    <meta name="description" content={seo.description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body class="min-h-screen bg-marfil font-sans text-tinta antialiased">
+    <header class="sticky top-0 z-30 border-b border-piedra bg-marfil/95 backdrop-blur">
+      <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-4 lg:px-8">
+        <a href="#top" class="font-serif text-xl tracking-wide">{jsonLd.name}</a>
+        <nav class="hidden items-center gap-8 text-[13px] font-medium tracking-wide text-tinta/70 lg:flex">
+          <a href="#servicios" class="hover:text-bronce">Servicios</a>
+          <a href="#estudio" class="hover:text-bronce">El estudio</a>
+          <a href="#resenas" class="hover:text-bronce">Reseñas</a>
+          <a href="#faq" class="hover:text-bronce">Preguntas</a>
+        </nav>
+        <div class="flex items-center gap-2">
+          <a href={contacto.telefono_enlace} class="hidden rounded-full border border-tinta/25 px-4 py-2 text-[13px] font-semibold sm:inline-block">Llamar</a>
+          <a href="#contacto" class="rounded-full bg-tinta px-4 py-2 text-[13px] font-semibold text-marfil">Solicitar cita</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- HERO editorial -->
+      <section class="mx-auto grid max-w-6xl gap-10 px-5 pb-16 pt-12 lg:grid-cols-12 lg:px-8 lg:pb-24 lg:pt-20">
+        <div class="lg:col-span-6 lg:pt-6">
+          <p class="eyebrow text-[11px] font-semibold uppercase text-bronce">Estudio de interiorismo · Córdoba</p>
+          <h1 class="mt-5 font-serif text-4xl font-light leading-[1.05] sm:text-6xl">{hero.titular}</h1>
+          <p class="mt-6 max-w-xl text-base leading-relaxed text-tinta/70 sm:text-lg">{hero.subtitulo}</p>
+          <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+            <a href="#contacto" class="inline-flex justify-center rounded-full bg-bronce px-7 py-3.5 text-sm font-semibold text-white shadow-sm transition hover:bg-tinta">Solicitar estudio / cita</a>
+            <a href={contacto.telefono_enlace} class="inline-flex justify-center rounded-full border border-tinta/30 px-7 py-3.5 text-sm font-semibold">Llamar al estudio · {contacto.telefono}</a>
+          </div>
+          <p class="mt-5 text-sm text-tinta/60">★ {nota_media_google} en Google · {num_resenas} reseñas &nbsp;·&nbsp; <a class="underline decoration-bronce underline-offset-4" href={`${contacto.instagram}`} target="_blank" rel="noopener noreferrer">Instagram @neainteriorismo</a></p>
+        </div>
+        <div class="lg:col-span-6">
+          <figure class="overflow-hidden rounded-[4px]">
+            <img src={imgs.hero} alt="Salón de interiorismo cálido y elegante proyectado por Nea Interiorismo en Córdoba" class="aspect-[4/3] w-full object-cover lg:aspect-[5/4]" loading="eager" />
+          </figure>
+          <div class="mt-4 grid grid-cols-2 gap-4">
+            <figure class="overflow-hidden rounded-[4px]"><img src={imgs.cocina} alt="Cocina reformada con materiales naturales" class="aspect-[4/3] w-full object-cover" loading="lazy" /></figure>
+            <figure class="overflow-hidden rounded-[4px]"><img src={imgs.bano} alt="Baño reformado con acabado sereno" class="aspect-[4/3] w-full object-cover" loading="lazy" /></figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- SERVICIOS numerados -->
+      <section id="servicios" class="border-y border-piedra bg-white/60">
+        <div class="mx-auto max-w-6xl px-5 py-16 lg:px-8 lg:py-24">
+          <p class="eyebrow text-[11px] font-semibold uppercase text-bronce">Servicios</p>
+          <h2 class="mt-4 font-serif text-3xl font-light sm:text-4xl">Del proyecto a la entrega,<br class="hidden sm:block" /> bajo un mismo criterio.</h2>
+          <div class="mt-12 divide-y divide-piedra border-y border-piedra">
+            {servicios.map((srv, i) => (
+              <article class="grid gap-2 py-7 sm:grid-cols-[64px_1fr_1.4fr] sm:gap-6">
+                <span class="font-serif text-lg italic text-bronce">{String(i + 1).padStart(2, '0')}</span>
+                <h3 class="font-serif text-xl">{srv.nombre}</h3>
+                <p class="text-sm leading-relaxed text-tinta/70">{srv.descripcion}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <!-- ESTUDIO / diferenciadores + zonas -->
+      <section id="estudio" class="mx-auto grid max-w-6xl gap-12 px-5 py-16 lg:grid-cols-12 lg:px-8 lg:py-24">
+        <div class="lg:col-span-7">
+          <p class="eyebrow text-[11px] font-semibold uppercase text-bronce">El estudio</p>
+          <h2 class="mt-4 font-serif text-3xl font-light sm:text-4xl">Un trato cercano,<br />una obra coordinada.</h2>
+          <ul class="mt-8 space-y-5">
+            {diferenciadores.map((dif) => (
+              <li class="flex gap-4 border-b border-piedra pb-5 text-[15px] leading-relaxed text-tinta/80">
+                <span class="mt-0.5 font-serif italic text-bronce">—</span><span>{dif}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <aside class="lg:col-span-5">
+          <div class="rounded-[4px] bg-salvia/15 p-7">
+            <h3 class="font-serif text-xl">Zonas de trabajo</h3>
+            <div class="mt-4 flex flex-wrap gap-2">
+              {zonas.map((zona) => <span class="rounded-full bg-marfil px-4 py-1.5 text-[13px] font-semibold ring-1 ring-piedra">{zona}</span>)}
+            </div>
+            <p class="mt-5 text-sm leading-relaxed text-tinta/70">{contacto.direccion_texto}</p>
+            <p class="mt-2 text-sm text-tinta/70">{contacto.horario_texto}</p>
+          </div>
+          <figure class="mt-5 overflow-hidden rounded-[4px]">
+            <img src={imgs.salita} alt="Interior de vivienda reformada en Córdoba y Costa del Sol" class="aspect-[16/10] w-full object-cover" loading="lazy" />
+          </figure>
+        </aside>
+      </section>
+
+      <!-- POR QUÉ -->
+      <section class="border-y border-piedra bg-tinta text-marfil">
+        <div class="mx-auto max-w-6xl px-5 py-16 lg:px-8 lg:py-20">
+          <p class="eyebrow text-[11px] font-semibold uppercase text-bronce">Por qué Nea</p>
+          <div class="mt-8 grid gap-8 sm:grid-cols-2">
+            {propuesta_valor.map((item) => (
+              <p class="border-l border-bronce/60 pl-5 font-serif text-lg font-light leading-relaxed">{item}</p>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <!-- RESEÑAS -->
+      <section id="resenas" class="mx-auto max-w-6xl px-5 py-16 lg:px-8 lg:py-24">
+        <p class="eyebrow text-[11px] font-semibold uppercase text-bronce">Reseñas en Google</p>
+        <h2 class="mt-4 font-serif text-3xl font-light sm:text-4xl">{nota_media_google} / 5 <span class="text-lg text-tinta/50">· {num_resenas} reseñas</span></h2>
+        <div class="mt-10 grid gap-6 md:grid-cols-3">
+          {resenas_destacadas.map((res) => (
+            <blockquote class="flex flex-col justify-between rounded-[4px] bg-white p-7 shadow-[0_1px_0_rgba(30,27,24,0.06)] ring-1 ring-piedra">
+              <p class="font-serif text-[15px] italic leading-relaxed text-tinta/85">“{res.texto}”</p>
+              <footer class="mt-6 flex items-center justify-between text-[13px]">
+                <span class="font-semibold">{res.autor}</span><span class="text-bronce">{res.valoracion} / 5 ★</span>
+              </footer>
+            </blockquote>
+          ))}
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section id="faq" class="border-t border-piedra bg-white/60">
+        <div class="mx-auto max-w-3xl px-5 py-16 lg:py-24">
+          <p class="eyebrow text-[11px] font-semibold uppercase text-bronce">Preguntas frecuentes</p>
+          <h2 class="mt-4 font-serif text-3xl font-light">Antes de tu primera cita</h2>
+          <div class="mt-8 divide-y divide-piedra border-y border-piedra">
+            {faq.map((item) => (
+              <details class="group py-5">
+                <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-medium">{item.pregunta}<span class="font-serif text-xl text-bronce transition group-open:rotate-45">+</span></summary>
+                <p class="mt-3 text-sm leading-relaxed text-tinta/70">{item.respuesta}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACTO: formulario nativo (Google Forms 1 pagina, campos estandar) -->
+      <section id="contacto" class="mx-auto max-w-6xl scroll-mt-24 px-5 py-16 lg:px-8 lg:py-24">
+        <div class="grid gap-10 rounded-[4px] bg-piedra/60 p-8 sm:p-12 lg:grid-cols-5">
+          <div class="lg:col-span-2">
+            <p class="eyebrow text-[11px] font-semibold uppercase text-bronce">Primera cita</p>
+            <h2 class="mt-4 font-serif text-3xl font-light">Cuéntanos tu proyecto<br />en el estudio.</h2>
+            <p class="mt-4 max-w-md text-sm leading-relaxed text-tinta/70">Completa el formulario y te contactaremos. También puedes escribirnos por email o llamarnos, en {contacto.direccion_texto}, o para un proyecto en la Costa del Sol.</p>
+            <div class="mt-6 flex flex-col gap-3">
+              <a href={mailto} class="inline-flex justify-center rounded-full border border-tinta/30 bg-marfil px-6 py-3 text-sm font-semibold">Email · {contacto.email}</a>
+              <a href={contacto.telefono_enlace} class="inline-flex justify-center rounded-full border border-tinta/30 bg-marfil px-6 py-3 text-sm font-semibold">Llamar al estudio · {contacto.telefono}</a>
+              <a href={contacto.instagram} target="_blank" rel="noopener noreferrer" class="text-center text-sm font-medium underline decoration-bronce underline-offset-4">Ver proyectos en Instagram</a>
+            </div>
+          </div>
+          <div class="lg:col-span-3">
+            <form id="nea-contact-form" class="space-y-5" novalidate>
+              <div class="grid gap-5 sm:grid-cols-2">
+                <label class="block text-sm font-medium">¿Cuál es tu nombre? *
+                  <input name="entry.958260816" type="text" required autocomplete="name" placeholder="Tu nombre" class="mt-2 w-full min-w-0 rounded-[4px] border border-tinta/25 bg-marfil px-4 py-3 text-sm outline-none focus:border-bronce" />
+                </label>
+                <label class="block text-sm font-medium">¿Me dejas tu teléfono? *
+                  <input name="entry.1874665743" type="tel" required autocomplete="tel" placeholder="Tu teléfono" class="mt-2 w-full min-w-0 rounded-[4px] border border-tinta/25 bg-marfil px-4 py-3 text-sm outline-none focus:border-bronce" />
+                </label>
+              </div>
+              <label class="block text-sm font-medium">¿Y tu correo electrónico? *
+                <input name="entry.1730953959" type="email" required autocomplete="email" placeholder="tu@correo.com" class="mt-2 w-full min-w-0 rounded-[4px] border border-tinta/25 bg-marfil px-4 py-3 text-sm outline-none focus:border-bronce" />
+              </label>
+              <fieldset>
+                <legend class="text-sm font-medium">¿Me das permiso para guardar tus datos? *</legend>
+                <div class="mt-2 flex gap-6 text-sm">
+                  <label class="flex items-center gap-2"><input name="entry.1112293098" type="radio" value="Sí" required class="accent-[#a66e4a]" /> Sí</label>
+                  <label class="flex items-center gap-2"><input name="entry.1112293098" type="radio" value="No" class="accent-[#a66e4a]" /> No</label>
+                </div>
+              </fieldset>
+              <fieldset>
+                <legend class="text-sm font-medium">¿Sobre qué servicios quieres hablar?</legend>
+                <div class="mt-2 flex flex-wrap gap-x-6 gap-y-2 text-sm">
+                  {['Decoración','Reformas','Home Staging','Consultoría'].map((op) => (
+                    <label class="flex items-center gap-2"><input name="entry.759131598" type="checkbox" value={op} class="accent-[#a66e4a]" /> {op}</label>
+                  ))}
+                  <label class="flex items-center gap-2"><input name="entry.759131598" type="checkbox" value="__other_option__" id="nea-other-check" class="accent-[#a66e4a]" /> Otro</label>
+                </div>
+                <input name="entry.759131598.other_option_response" type="text" id="nea-other-text" placeholder="Indícanos cuál" class="mt-2 hidden w-full min-w-0 rounded-[4px] border border-tinta/25 bg-marfil px-4 py-3 text-sm outline-none focus:border-bronce" aria-label="Otro servicio" />
+              </fieldset>
+              <label class="block text-sm font-medium">Cuéntame qué necesitas y me pondré en contacto contigo lo antes posible. ¡Gracias! *
+                <textarea name="entry.1949795632" required rows="4" placeholder="Cuéntanos tu proyecto: vivienda o negocio, zona, cocina, baño, reforma integral…" class="mt-2 w-full min-w-0 rounded-[4px] border border-tinta/25 bg-marfil px-4 py-3 text-sm outline-none focus:border-bronce"></textarea>
+              </label>
+              <p id="nea-form-error" class="hidden text-sm font-medium text-red-800" role="alert">Revisa los campos obligatorios marcados y vuelve a intentarlo.</p>
+              <button type="submit" id="nea-form-btn" class="w-full rounded-full bg-tinta px-7 py-3.5 text-sm font-semibold text-marfil transition hover:bg-bronce sm:w-auto">Enviar solicitud de cita</button>
+              <p class="text-xs text-tinta/55">Al enviar, tus datos se guardan en el formulario de contacto de Nea Interiorismo (Google Forms). <a href={contacto.formulario_url} target="_blank" rel="noopener noreferrer" class="underline decoration-bronce underline-offset-2">Abrir el formulario original</a> si prefieres hacerlo aparte.</p>
+            </form>
+            <div id="nea-form-ok" class="hidden rounded-[4px] border border-bronce/40 bg-marfil p-8 text-center" role="status">
+              <p class="font-serif text-2xl italic font-light">Gracias por escribirnos.</p>
+              <p class="mt-3 text-sm leading-relaxed text-tinta/70">Hemos recibido tu solicitud. Nos pondremos en contacto contigo lo antes posible.</p>
+              <p class="mt-4 text-sm text-tinta/60">Si lo necesitas ahora: <a class="font-semibold underline decoration-bronce underline-offset-4" href={contacto.telefono_enlace}>llámanos al {contacto.telefono}</a></p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="bg-tinta text-marfil/80">
+      <div class="mx-auto flex max-w-6xl flex-col justify-between gap-8 px-5 py-12 lg:flex-row lg:items-center lg:px-8">
+        <div class="space-y-1 text-sm">
+          <p class="font-serif text-lg text-marfil">{jsonLd.name}</p>
+          <p>{contacto.direccion_texto}</p>
+          <p>{contacto.telefono} · {contacto.email}</p>
+          <p class="text-marfil/50">{contacto.horario_texto}</p>
+        </div>
+        <div class="flex flex-wrap gap-3">
+          <a href={contacto.telefono_enlace} class="rounded-full border border-marfil/30 px-5 py-2.5 text-sm font-semibold text-marfil">Llamar al estudio</a>
+          <a href="#contacto" class="rounded-full bg-bronce px-5 py-2.5 text-sm font-semibold text-white">Solicitar estudio / cita</a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- CTA móvil fija -->
+    <div class="fixed inset-x-0 bottom-0 z-30 grid grid-cols-2 border-t border-piedra bg-marfil/97 backdrop-blur lg:hidden">
+      <a href="#contacto" class="bg-tinta px-4 py-3.5 text-center text-sm font-semibold text-marfil">Solicitar cita</a>
+      <a href={contacto.telefono_enlace} class="px-4 py-3.5 text-center text-sm font-semibold">Llamar al estudio</a>
+    </div>
+    <div class="h-12 lg:hidden"></div>
+    <script is:inline>
+      (function(){
+        var form=document.getElementById('nea-contact-form'); if(!form) return;
+        var other=document.getElementById('nea-other-check'), otherText=document.getElementById('nea-other-text');
+        if(other&&otherText){ other.addEventListener('change',function(){ otherText.classList.toggle('hidden',!other.checked); if(other.checked) otherText.focus(); }); }
+        form.addEventListener('submit',function(ev){
+          ev.preventDefault();
+          var err=document.getElementById('nea-form-error');
+          if(!form.reportValidity()){ err.classList.remove('hidden'); return; }
+          err.classList.add('hidden');
+          var btn=document.getElementById('nea-form-btn'); btn.disabled=true; btn.textContent='Enviando…';
+          fetch('https://docs.google.com/forms/d/1gfh2176ZZluZKVWLrttBjO09wJtWGXK8I3bZaa5Dmq8/formResponse',{method:'POST',mode:'no-cors',body:new FormData(form)})
+            .then(function(){ form.classList.add('hidden'); var ok=document.getElementById('nea-form-ok'); ok.classList.remove('hidden'); ok.scrollIntoView({behavior:'smooth',block:'center'}); })
+            .catch(function(){ btn.disabled=false; btn.textContent='Enviar solicitud de cita'; err.textContent='No se pudo enviar. Inténtalo de nuevo o escríbenos por email.'; err.classList.remove('hidden'); });
+        });
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,52 @@
+{
+  "slug": "nea-interiorismo",
+  "nombre": "Nea Interiorismo",
+  "nicho": "reformas-interiorismo",
+  "ciudad": "Córdoba",
+  "zonas": [
+    "Córdoba",
+    "Costa del Sol"
+  ],
+  "direccion": "P.º de la Victoria, 27, Centro, 14004 Córdoba, España",
+  "telefono": "+34 957 74 94 70",
+  "whatsapp": "",
+  "email": "hola@neainteriorismo.com",
+  "redes": {
+    "instagram": "https://www.instagram.com/neainteriorismo",
+    "facebook": "https://www.facebook.com/neainteriorismo"
+  },
+  "horario": "Consultar horario de atención en estudio o por teléfono",
+  "eslogan": "Reformas con alma. Diseñamos tu bienestar.",
+  "servicios": [
+    "Proyectos de interiorismo para viviendas y negocios",
+    "Reformas integrales y coordinación de obra",
+    "Reformas de cocinas",
+    "Reformas de baños",
+    "Amueblamiento integral de viviendas y locales"
+  ],
+  "diferenciadores": [
+    "Asesoramiento cercano y trato personal en todo el proceso",
+    "Coordinación integral entre los distintos profesionales de la obra",
+    "Servicio posterior a la obra valorado positivamente por clientes",
+    "Proyectos de interiorismo y reforma en Córdoba y Costa del Sol"
+  ],
+  "nota_media_google": 4.4,
+  "num_resenas": 33,
+  "resenas_destacadas": [
+    {
+      "autor": "Francesca Derito",
+      "texto": "La experiencia con Nea ha sido excelente. Quiero destacar especialmente a Yasmine, que gestionó toda la reforma de mi cocina con una profesionalidad y dedicación impecables. Siempre atenta, resolutiva y cercana.",
+      "valoracion": 5
+    },
+    {
+      "autor": "Rafa Gamboa",
+      "texto": "Confíe en ellos y no me defraudaron... todo el trabajo realizado así como el servicio posterior ha sido ejemplar. Un 10 por lo realizado y 100 % recomendado si estás pensando en hacer obra o reforma.",
+      "valoracion": 5
+    },
+    {
+      "autor": "Carmen P.",
+      "texto": "Una experiencia muy positiva: atención en todo momento para asesorarte y encontrar lo que buscas, con un trato amable y personal.",
+      "valoracion": 4
+    }
+  ]
+}

@@ -63,7 +63,7 @@ try {
     Array.from(document.querySelectorAll('a[href]')).map((a) => a.getAttribute('href'))
   );
   for (const href of links) {
-    if (!href || href.startsWith('#') || href.startsWith('tel:') || href.startsWith('https://wa.me/')) {
+    if (!href || href.startsWith('#') || href.startsWith('tel:') || href.startsWith('mailto:') || href.startsWith('https://wa.me/')) {
       continue;
     }
     const resp = await ctxDesk.request.get(new URL(href, baseUrl).toString());

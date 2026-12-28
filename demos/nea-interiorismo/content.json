@@ -1,0 +1,136 @@
+{
+  "seo": {
+    "title": "Interiorismo en Córdoba | Nea Interiorismo",
+    "description": "Estudio de interiorismo en Córdoba y Costa del Sol: reformas integrales, cocinas y baños con coordinación de obra y servicio posterior. Solicita tu cita."
+  },
+  "hero": {
+    "titular": "Reformas con alma. Diseñamos tu bienestar.",
+    "subtitulo": "Nea Interiorismo es un estudio de interiorismo en el centro de Córdoba. Proyectamos y coordinamos reformas de viviendas y negocios, cocinas y baños, con asesoramiento cercano durante todo el proceso y atención después de la entrega.",
+    "cta_principal": "Solicitar estudio / cita",
+    "cta_secundario": "Llamar al estudio"
+  },
+  "propuesta_valor": [
+    "Un estudio, no una obra: proyecto de interiorismo que ordena cada decisión antes de empezar, para viviendas y para negocios.",
+    "Coordinación integral entre los distintos profesionales de la obra, con un trato personal en todo el proceso.",
+    "Cocinas, baños y amueblamiento integral pensados como conjunto, no como piezas sueltas.",
+    "Servicio posterior a la obra valorado positivamente por los clientes que ya han pasado por el estudio."
+  ],
+  "servicios": [
+    {
+      "nombre": "Proyectos de interiorismo",
+      "descripcion": "Proyectos de interiorismo para viviendas y negocios en Córdoba y Costa del Sol, con criterio de diseño aplicado a cada estancia."
+    },
+    {
+      "nombre": "Reformas integrales y coordinación de obra",
+      "descripcion": "Reformas integrales con coordinación entre los distintos profesionales de la obra, para que el proyecto se ejecute tal como se diseñó."
+    },
+    {
+      "nombre": "Reformas de cocinas",
+      "descripcion": "Reforma de cocinas con profesionalidad y dedicación, como destacan las reseñas de clientes de Nea Interiorismo."
+    },
+    {
+      "nombre": "Reformas de baños",
+      "descripcion": "Reforma de baños integrada en el proyecto de interiorismo de tu vivienda o tu local, con el mismo criterio y acabado."
+    },
+    {
+      "nombre": "Amueblamiento integral",
+      "descripcion": "Amueblamiento integral de viviendas y locales para entregar el espacio completo, listo para habitar o para abrir."
+    }
+  ],
+  "diferenciadores": [
+    "Asesoramiento cercano y trato personal en todo el proceso, desde la primera cita en el estudio hasta la entrega.",
+    "Coordinación integral entre los distintos profesionales que intervienen en la obra.",
+    "Servicio posterior a la obra, valorado positivamente por los clientes de Nea Interiorismo.",
+    "Proyectos de interiorismo y reforma en Córdoba y en la Costa del Sol."
+  ],
+  "zonas": [
+    "Córdoba",
+    "Costa del Sol"
+  ],
+  "resenas_destacadas": [
+    {
+      "autor": "Francesca Derito",
+      "texto": "La experiencia con Nea ha sido excelente. Quiero destacar especialmente a Yasmine, que gestionó toda la reforma de mi cocina con una profesionalidad y dedicación impecables. Siempre atenta, resolutiva y cercana.",
+      "valoracion": 5
+    },
+    {
+      "autor": "Rafa Gamboa",
+      "texto": "Confíe en ellos y no me defraudaron... todo el trabajo realizado así como el servicio posterior ha sido ejemplar. Un 10 por lo realizado y 100 % recomendado si estás pensando en hacer obra o reforma.",
+      "valoracion": 5
+    },
+    {
+      "autor": "Carmen P.",
+      "texto": "Una experiencia muy positiva: atención en todo momento para asesorarte y encontrar lo que buscas, con un trato amable y personal.",
+      "valoracion": 4
+    }
+  ],
+  "nota_media_google": 4.4,
+  "num_resenas": 33,
+  "faq": [
+    {
+      "pregunta": "¿Dónde está Nea Interiorismo y dónde trabaja?",
+      "respuesta": "Nea Interiorismo está en P.º de la Victoria, 27, Centro, 14004 Córdoba, y desarrolla proyectos de interiorismo y reforma en Córdoba y en la Costa del Sol, para viviendas y para negocios."
+    },
+    {
+      "pregunta": "¿Cómo pido cita con el estudio?",
+      "respuesta": "Puedes solicitar cita desde el formulario de contacto de esta web, por email en hola@neainteriorismo.com o llamando al estudio al +34 957 74 94 70. Nea Interiorismo no publica un número de WhatsApp, por lo que el formulario, el email y el teléfono son sus vías de contacto."
+    },
+    {
+      "pregunta": "¿Qué servicios de reforma ofrece Nea Interiorismo?",
+      "respuesta": "Nea Interiorismo ofrece proyectos de interiorismo para viviendas y negocios, reformas integrales con coordinación de obra, reformas de cocinas, reformas de baños y amueblamiento integral de viviendas y locales."
+    },
+    {
+      "pregunta": "¿Quién coordina la obra si contrato una reforma integral?",
+      "respuesta": "Nea Interiorismo coordina integralmente a los distintos profesionales de la obra. Ese seguimiento cercano forma parte del servicio del estudio, de la primera cita hasta la entrega."
+    },
+    {
+      "pregunta": "¿El amueblamiento va incluido en el proyecto?",
+      "respuesta": "Sí, el estudio ofrece amueblamiento integral de viviendas y locales. Puedes tratarlo junto con tu reforma de cocina, de baño o integral en la cita previa del estudio."
+    },
+    {
+      "pregunta": "¿Qué opinan los clientes de Nea Interiorismo?",
+      "respuesta": "Nea Interiorismo tiene una nota media de 4,4 sobre 5 en Google con 33 reseñas. Los clientes destacan el asesoramiento cercano, la gestión de la reforma de cocinas y el servicio posterior a la obra."
+    },
+    {
+      "pregunta": "¿Cuál es el horario de atención del estudio?",
+      "respuesta": "El horario de atención se consulta en el estudio o por teléfono en el +34 957 74 94 70. Puedes preparar tu primera cita escribiendo a hola@neainteriorismo.com."
+    }
+  ],
+  "contacto": {
+    "telefono": "+34 957 74 94 70",
+    "telefono_enlace": "tel:+34957749470",
+    "whatsapp": "",
+    "whatsapp_url": "",
+    "email": "hola@neainteriorismo.com",
+    "direccion_texto": "P.º de la Victoria, 27, Centro, 14004 Córdoba, España",
+    "horario_texto": "Consultar horario de atención en estudio o por teléfono",
+    "instagram": "https://www.instagram.com/neainteriorismo",
+    "facebook": "https://www.facebook.com/neainteriorismo",
+    "formulario_url": "https://docs.google.com/forms/d/1gfh2176ZZluZKVWLrttBjO09wJtWGXK8I3bZaa5Dmq8/viewform"
+  },
+  "jsonLd": {
+    "@context": "https://schema.org",
+    "@type": "HomeAndConstructionBusiness",
+    "name": "Nea Interiorismo",
+    "slogan": "Reformas con alma. Diseñamos tu bienestar.",
+    "telephone": "+34 957 74 94 70",
+    "email": "hola@neainteriorismo.com",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "P.º de la Victoria, 27, Centro",
+      "postalCode": "14004",
+      "addressLocality": "Córdoba",
+      "addressRegion": "Córdoba",
+      "addressCountry": "ES"
+    },
+    "areaServed": [
+      "Córdoba",
+      "Costa del Sol"
+    ],
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": "4.4",
+      "reviewCount": "33"
+    }
+  }
+}
