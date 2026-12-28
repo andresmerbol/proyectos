@@ -14,11 +14,16 @@ const demoDir = path.join(root, 'demos', slug);
 const contentPath = path.join(demoDir, 'content.json');
 const entregaDir = path.join(demoDir, 'entrega');
 const urlFile = path.join(entregaDir, 'url.txt');
+const remitentePath = path.join(root, 'comercial', 'remitente.json');
 
 if (!fs.existsSync(contentPath)) {
   console.error(`No existe ${contentPath}`);
   process.exit(1);
 }
+
+const remitente = fs.existsSync(remitentePath)
+  ? JSON.parse(fs.readFileSync(remitentePath, 'utf8'))
+  : { nombre: '[Tu nombre]', telefono: '[Tu teléfono]', email: '' };
 
 if (!url && fs.existsSync(urlFile)) {
   url = fs.readFileSync(urlFile, 'utf8').trim();
@@ -39,12 +44,12 @@ const mencionResenas =
     : `Vi vuestra ficha en Google en ${ciudad} y que ahora mismo no tenéis una web moderna que convierta esas búsquedas en llamadas.`;
 
 const whatsapp = [
-  `Hola, buenas. ${mencionResenas}`,
+  `Hola, buenas. Soy ${remitente.nombre}. ${mencionResenas}`,
   ``,
   `Como ejemplo sin compromiso, he preparado una demo funcional de cómo podría quedar la web de ${nombre} (adaptada a móvil y ordenador, con botones directos a WhatsApp y llamada):`,
   `${url}`,
   ``,
-  `Os adjunto una vista previa de cómo se ve en ambos formatos. Si os encaja la idea, podemos dejarla publicada con vuestro dominio propio en pocos días. ¿Os gustaría que lo comentemos 5 minutos?`,
+  `Os adjunto una vista previa de cómo se ve en ambos formatos. Si os encaja la idea, podemos dejarla publicada con vuestro dominio propio en pocos días y sin cuotas mensuales de servidor. ¿Os gustaría que lo comentemos 5 minutos?`,
 ].join('\n');
 
 const email = [
@@ -54,7 +59,7 @@ const email = [
   ``,
   `${mencionResenas}`,
   ``,
-  `Para que podáis verlo en concreto en lugar de hablar en abstracto, he montado una web de demostración funcional y rápida para vuestro negocio, preparada para posicionarse en Google y buscadores de IA:`,
+  `Para que podáis verlo en concreto, he montado una web de demostración funcional y rápida para vuestro negocio, preparada para posicionarse en Google y buscadores de IA:`,
   `${url}`,
   ``,
   `Adjunto una captura con la versión de ordenador y móvil.`,
@@ -62,12 +67,12 @@ const email = [
   `Si os gusta el enfoque, podemos adaptarla con vuestras fotos reales y conectarla a vuestro dominio propio (sin cuotas mensuales de servidor). Si queréis, os paso presupuesto cerrado o lo vemos en una llamada de 5 minutos.`,
   ``,
   `Un saludo,`,
-  `[Tu nombre]`,
-  `[Tu teléfono / WhatsApp]`,
+  `${remitente.nombre}`,
+  `${remitente.telefono}${remitente.email ? ' · ' + remitente.email : ''}`,
 ].join('\n');
 
 fs.mkdirSync(entregaDir, { recursive: true });
 fs.writeFileSync(path.join(entregaDir, 'mensaje-whatsapp.txt'), whatsapp, 'utf8');
 fs.writeFileSync(path.join(entregaDir, 'mensaje-email.txt'), email, 'utf8');
 
-console.log(`OK: mensajes creados en demos/${slug}/entrega/`);
+console.log(`OK: mensajes personalizados creados en demos/${slug}/entrega/`);
