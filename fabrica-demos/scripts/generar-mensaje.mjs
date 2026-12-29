@@ -68,7 +68,7 @@ const email = [
   ``,
   `Un saludo,`,
   `${remitente.nombre}`,
-  `${remitente.telefono}${remitente.email ? ' · ' + remitente.email : ''}`,
+  ...(remitente.email ? [`${remitente.email}`] : []),
 ].join('\n');
 
 fs.mkdirSync(entregaDir, { recursive: true });
