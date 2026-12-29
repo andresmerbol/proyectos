@@ -1,0 +1,52 @@
+﻿{
+  "slug": "imfrycor",
+  "nombre": "Imfrycor",
+  "sector": "Fontanería, climatización, aerotermia y renovables",
+  "ciudad": "Córdoba",
+  "direccion": "Calle Ingeniero Antonio Valdenebro, 14006 Córdoba",
+  "zonas": [
+    "Córdoba capital",
+    "Valdeolleros",
+    "Santa Rosa",
+    "Levante",
+    "Fátima",
+    "Asomadilla"
+  ],
+  "telefono": "+34 696 53 15 83",
+  "whatsapp": "+34 696 53 15 83",
+  "email": "imfrycor@gmail.com",
+  "web_actual": "https://imfrycor.com",
+  "estado_web_actual": "Web caída (DNS_PROBE_POSSIBLE / No es seguro en Google Maps)",
+  "horario": "Consultar disponibilidad telefónica / WhatsApp",
+  "nota_media_google": 4.7,
+  "num_resenas": 79,
+  "redes": {
+    "instagram": "https://www.instagram.com/imfrycor/",
+    "facebook": "https://www.facebook.com/jaribarazal/"
+  },
+  "servicios": [
+    "Instalación y mantenimiento de fontanería",
+    "Instalación y reparación de termos eléctricos y de gas",
+    "Aerotermia y cambio de calderas de gasoil por aerotermia",
+    "Climatización y aire acondicionado",
+    "Instalaciones de energías renovables"
+  ],
+  "resenas_destacadas": [
+    {
+      "autor": "Alberto Gavilan",
+      "estrellas": 5,
+      "texto": "Una atención de 10 por parte de Abel, ha venido lo más pronto posible en cuanto le hemos contactado y en 15 minutos teníamos resuelto el problema y el termo reparado con agua caliente."
+    },
+    {
+      "autor": "Estefania Montes Jimenez",
+      "estrellas": 5,
+      "texto": "Abel es un profesional 100% recomendable. Lo llamamos para que revisara el termo que no funcionaba, nos hizo un hueco para pasar en la misma mañana. Puntual, rápido y explicando todo con detalle."
+    }
+  ],
+  "paleta_sugerida": {
+    "primario": "#1E293B",
+    "acento_frio": "#0EA5E9",
+    "acento_calido": "#F97316",
+    "fondo": "#FFFFFF"
+  }
+}

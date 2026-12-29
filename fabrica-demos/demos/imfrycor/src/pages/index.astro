@@ -1,0 +1,521 @@
+---
+import content from '../../content.json';
+import '../styles/global.css';
+
+const DEMO_MODE = true;
+const { seo, hero, propuesta_valor, servicios, zonas, resenas_destacadas, nota_media_google, num_resenas, faq, contacto, jsonLd } = content;
+
+const notaMedia = nota_media_google.toFixed(1).replace('.', ',');
+const waUrl = `${contacto.whatsapp_url}?text=${encodeURIComponent('Hola, te escribo desde la web de Imfrycor. Querría pedir información sobre un trabajo en Córdoba.')}`;
+const waServicio = (servicio: string) => `${contacto.whatsapp_url}?text=${encodeURIComponent(`Hola, te escribo desde la web de Imfrycor. Me interesa: ${servicio}. ¿Puedes darme más información?`)}`;
+const mapsUrl = `https://www.google.com/maps?q=${encodeURIComponent(contacto.direccion_texto)}`;
+const mailtoUrl = `mailto:${contacto.email}`;
+const socialIconos = {
+  instagram: 'M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5Zm5 5.5A4.5 4.5 0 1 0 16.5 12 4.5 4.5 0 0 0 12 7.5Zm0 2A2.5 2.5 0 1 1 9.5 12 2.5 2.5 0 0 1 12 9.5ZM17.25 6a1 1 0 1 0 1 1 1 1 0 0 0-1-1Z',
+  facebook: 'M14 8.5V7a1 1 0 0 1 1-1h2V3h-2.5A3.5 3.5 0 0 0 11 6.5v2H8.5V11H11v10h3V11h2.3l.7-2.5H14Z',
+};
+const whatsappIcono = 'M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20Zm4.4-5.9c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.6.1l-.7.9c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.1-.2 0-.4.1-.5l.5-.6c.1-.2.1-.3 0-.5l-.7-1.6c-.2-.4-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.6 4c1.7.7 2.4.7 3.2.6.5-.1 1.4-.6 1.6-1.2.2-.6.2-1.1.1-1.2 0-.1-.2-.2-.4-.3Z';
+const telefonoIcono = 'M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z';
+
+const iconos = [
+  // Fontanería: llave y gota sobre tubería
+  'M14 3a7 7 0 0 0-6.6 8.7L2 17.1V22h4.9v-4.9l1.8-1.8A7 7 0 0 0 20 12l-3.5.7-1.6-1.6.7-3.5A7 7 0 0 0 14 3Zm-3.5 4.5a2 2 0 1 1 0 2.9 2 2 0 0 1 0-2.9Z',
+  // Termos: depósito con termómetro
+  'M7 3h10v3H7zM8 6v9.1A4.5 4.5 0 1 0 16 15V6H8Zm4 3a2.5 2.5 0 0 1 2.5 2.5c0 1.2-.8 1.8-1.4 2.4-.4.4-.6.6-.6 1.1h-1c0-.5-.2-.7-.6-1.1-.6-.6-1.4-1.2-1.4-2.4A2.5 2.5 0 0 1 12 9Z',
+  // Aerotermia: bomba, aspas y onda de calor
+  'M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20Zm-1 4.5v-.01a.5.5 0 0 1 1 0V12h3.5a.5.5 0 0 1 0 1H12a.5.5 0 0 1-.5-.5V7a.5.5 0 0 1 .5-.5ZM6 15c2 0 2-1 4-1s2 1 4 1 2-1 4-1M6 19c2 0 2-1 4-1s2 1 4 1 2-1 4-1',
+  // Climatización: copo de nieve
+  'M12 2v20M4.9 4.2l14.2 15.6M19.1 4.2 4.9 19.8M12 2l-2 3m2-3 2 3M12 22l-2-3m2 3 2-3M5 4l3.5.6M5 4l.6 3.5M19 20l-3.5-.6M19 20l-.6-3.5M19 4l-3.5.6M19 4l-.6 3.5M5 20l3.5-.6M5 20l.6-3.5',
+  // Renovables: sol sobre panel
+  'M6 3h12l2 7H4L6 3Zm-1 10h14l1.5 6h-17L5 13Zm7 2v.01M12 7v.5',
+];
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{seo.title}</title>
+    <meta name="description" content={seo.description} />
+    <meta name="theme-color" content="#1e293b" />
+    {DEMO_MODE && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    <style is:global>
+      :root {
+        --c-antracita: #1e293b;
+        --c-azul: #0ea5e9;
+        --c-azul-oscuro: #0369a1;
+        --c-naranja: #f97316;
+        --c-naranja-oscuro: #c2410c;
+        --c-tinta: #1e293b;
+      }
+      html { scroll-behavior: smooth; }
+      .font-display { font-family: "Barlow Condensed", "Arial Narrow", sans-serif; }
+      .font-body { font-family: "Inter", ui-sans-serif, system-ui, sans-serif; }
+      .eyebrow { letter-spacing: 0.22em; }
+      .rejilla-clara {
+        background-image:
+          linear-gradient(to right, rgba(14, 165, 233, 0.08) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(14, 165, 233, 0.08) 1px, transparent 1px);
+        background-size: 44px 44px;
+      }
+      .details-faq summary::-webkit-details-marker { display: none; }
+    </style>
+  </head>
+  <body class="font-body min-h-screen bg-white text-[#1e293b] antialiased">
+    {DEMO_MODE && (
+      <div class="bg-[#1e293b] px-5 py-2 text-center text-[11px] font-medium uppercase tracking-[0.14em] text-white/80">
+        Propuesta de demostración temporal para Imfrycor · No publicada
+      </div>
+    )}
+
+    <!-- HEADER -->
+    <header class="sticky top-0 z-30 border-b border-[#1e293b]/10 bg-white/95 text-[#1e293b] backdrop-blur">
+      <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3.5 lg:px-8">
+        <a href="#top" class="flex items-center gap-3">
+          <span class="flex h-9 w-9 items-center justify-center rounded-[6px] bg-[#1e293b] text-[#0ea5e9]">
+            <svg viewBox="0 0 24 24" class="h-5 w-5" fill="currentColor" aria-hidden="true"><path d="M12 2.7s6.5 7 6.5 11.3a6.5 6.5 0 1 1-13 0C5.5 9.7 12 2.7 12 2.7Zm0 3.2C10 8.6 7.6 11.5 7.6 14a4.4 4.4 0 0 0 8.8 0C16.4 11.5 14 8.6 12 5.9Zm0 5.3a2.7 2.7 0 0 1 2.7 2.7 2.7 2.7 0 0 1-2.7 2.7 2.7 2.7 0 0 1-2.7-2.7 2.7 2.7 0 0 1 2.7-2.7Z" /></svg>
+          </span>
+          <span class="font-display text-2xl font-bold uppercase tracking-tight">Imfrycor</span>
+        </a>
+        <nav class="hidden items-center gap-8 text-[13px] font-medium tracking-wide text-[#1e293b]/70 lg:flex">
+          <a href="#servicios" class="transition hover:text-[#0369a1]">Servicios</a>
+          <a href="#aerotermia" class="transition hover:text-[#f97316]">Aerotermia</a>
+          <a href="#zonas" class="transition hover:text-[#0369a1]">Zonas</a>
+          <a href="#resenas" class="transition hover:text-[#0369a1]">Reseñas</a>
+          <a href="#faq" class="transition hover:text-[#0369a1]">Preguntas</a>
+        </nav>
+        <div class="flex items-center gap-2">
+          <a href={contacto.telefono_enlace} class="hidden rounded-[6px] border border-[#1e293b]/20 px-4 py-2 text-[13px] font-semibold transition hover:border-[#0ea5e9] hover:text-[#0369a1] sm:inline-block">Llamar</a>
+          <a href={waUrl} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-[6px] bg-[#f97316] px-4 py-2 text-[13px] font-semibold text-white transition hover:bg-[#c2410c]">
+            <svg viewBox="0 0 24 24" class="h-4 w-4" fill="currentColor" aria-hidden="true"><path d={whatsappIcono} /></svg>
+            WhatsApp
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- HERO -->
+      <section class="relative overflow-hidden bg-white">
+        <div class="rejilla-clara absolute inset-0" aria-hidden="true"></div>
+        <div class="absolute -right-32 -top-32 h-96 w-96 rounded-full bg-[#0ea5e9]/10 blur-3xl" aria-hidden="true"></div>
+        <div class="absolute -bottom-40 left-1/3 h-96 w-96 rounded-full bg-[#f97316]/10 blur-3xl" aria-hidden="true"></div>
+        <div class="relative mx-auto grid max-w-6xl gap-10 px-5 pb-14 pt-10 lg:grid-cols-12 lg:gap-10 lg:px-8 lg:pb-20 lg:pt-16">
+          <div class="lg:col-span-7">
+            <p class="eyebrow flex items-center gap-3 text-[11px] font-semibold uppercase text-[#0369a1]">
+              <span class="h-px w-8 bg-[#f97316]"></span> Fontanería · Climatización · Aerotermia · Córdoba
+            </p>
+            <h1 class="font-display mt-5 text-5xl font-bold uppercase leading-[0.95] tracking-tight text-[#1e293b] sm:text-6xl lg:text-7xl">
+              {hero.titular}
+            </h1>
+            <p class="mt-6 max-w-xl text-base leading-relaxed text-[#1e293b]/70 sm:text-lg">{hero.subtitulo}</p>
+            <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+              <a href={waUrl} target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 rounded-[6px] bg-[#f97316] px-7 py-4 text-sm font-bold text-white shadow-[0_10px_30px_-10px_rgba(249,115,22,0.55)] transition hover:bg-[#c2410c]">
+                <svg viewBox="0 0 24 24" class="h-5 w-5" fill="currentColor" aria-hidden="true"><path d={whatsappIcono} /></svg>
+                {hero.cta_principal} · {contacto.telefono}
+              </a>
+              <a href={contacto.telefono_enlace} class="inline-flex items-center justify-center gap-2 rounded-[6px] border-2 border-[#1e293b] px-7 py-4 text-sm font-bold text-[#1e293b] transition hover:border-[#0ea5e9] hover:text-[#0369a1]">
+                <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={telefonoIcono} /></svg>
+                {hero.cta_secundario} · {contacto.telefono}
+              </a>
+            </div>
+            <div class="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-[#1e293b]/65">
+              <span class="inline-flex items-center gap-2"><span class="text-[#f97316]">★★★★★</span> <strong class="text-[#1e293b]">{notaMedia} / 5</strong> en Google</span>
+              <span>{num_resenas} reseñas en Córdoba</span>
+              <span>{contacto.horario_texto}</span>
+            </div>
+          </div>
+
+          <!-- Confianza / ficha rápida -->
+          <div class="lg:col-span-5">
+            <div class="overflow-hidden rounded-[8px] border border-[#1e293b]/10 bg-white shadow-[0_20px_50px_-24px_rgba(30,41,59,0.35)]">
+              <div class="flex items-center justify-between bg-[#1e293b] px-6 py-4 text-white">
+                <span class="eyebrow text-[11px] font-semibold uppercase text-[#7dd3fc]">Imfrycor en Córdoba</span>
+                <span class="rounded-full bg-[#f97316]/20 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-[#fdba74]">4,7★ Google</span>
+              </div>
+              <dl class="divide-y divide-[#1e293b]/10 text-sm">
+                <div class="flex items-start justify-between gap-4 px-6 py-4">
+                  <dt class="text-[#1e293b]/55">Oficios</dt>
+                  <dd class="text-right font-medium">Fontanería, termos, climatización, aerotermia y renovables</dd>
+                </div>
+                <div class="flex items-start justify-between gap-4 px-6 py-4">
+                  <dt class="text-[#1e293b]/55">Zona</dt>
+                  <dd class="text-right font-medium">Córdoba capital y barrios indicados</dd>
+                </div>
+                <div class="flex items-start justify-between gap-4 px-6 py-4">
+                  <dt class="text-[#1e293b]/55">Dirección</dt>
+                  <dd class="text-right font-medium">
+                    <a href={mapsUrl} target="_blank" rel="noopener noreferrer" class="underline decoration-[#0ea5e9] decoration-2 underline-offset-4 hover:text-[#0369a1]">{contacto.direccion_texto}</a>
+                  </dd>
+                </div>
+                <div class="flex items-start justify-between gap-4 px-6 py-4">
+                  <dt class="text-[#1e293b]/55">Horario</dt>
+                  <dd class="text-right font-medium">{contacto.horario_texto}</dd>
+                </div>
+                <div class="flex items-start justify-between gap-4 px-6 py-4">
+                  <dt class="text-[#1e293b]/55">Valoración</dt>
+                  <dd class="text-right font-medium">{notaMedia} / 5 · {num_resenas} reseñas</dd>
+                </div>
+              </dl>
+              <div class="border-t border-[#1e293b]/10 bg-[#f8fafc] px-6 py-4">
+                <a href={contacto.telefono_enlace} class="flex flex-col gap-1 text-sm text-[#1e293b]/75 transition hover:text-[#0369a1] sm:flex-row sm:items-center sm:justify-between">
+                  <span>Llama o escribe por WhatsApp</span>
+                  <span class="font-display text-xl font-semibold tracking-wide text-[#0369a1]">{contacto.telefono}</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bloque de confianza -->
+        <div class="relative border-t border-[#1e293b]/10 bg-white">
+          <div class="mx-auto grid max-w-6xl grid-cols-2 divide-x divide-[#1e293b]/10 px-5 lg:grid-cols-4 lg:px-8" role="region" aria-label="Confianza: 4,7 estrellas, 79 reseñas en Córdoba">
+            <div class="px-2 py-6 text-center lg:py-7">
+              <p class="font-display text-4xl font-bold text-[#f97316]">{notaMedia}★</p>
+              <p class="mt-1 text-[12px] uppercase tracking-wider text-[#1e293b]/55">Nota en Google</p>
+            </div>
+            <div class="px-2 py-6 text-center lg:py-7">
+              <p class="font-display text-4xl font-bold text-[#0369a1]">{num_resenas}</p>
+              <p class="mt-1 text-[12px] uppercase tracking-wider text-[#1e293b]/55">Reseñas en Córdoba</p>
+            </div>
+            <div class="border-t border-[#1e293b]/10 px-2 py-6 text-center lg:border-t-0 lg:py-7">
+              <p class="font-display text-4xl font-bold text-[#0369a1]">{servicios.length}</p>
+              <p class="mt-1 text-[12px] uppercase tracking-wider text-[#1e293b]/55">Servicios de instalación</p>
+            </div>
+            <div class="border-t border-[#1e293b]/10 px-2 py-6 text-center lg:border-t-0 lg:py-7">
+              <p class="font-display text-4xl font-bold text-[#f97316]">{zonas.length}</p>
+              <p class="mt-1 text-[12px] uppercase tracking-wider text-[#1e293b]/55">Zonas de Córdoba</p>
+            </div>
+          </div>
+          <div class="mx-auto max-w-6xl px-5 pb-6 lg:px-8">
+            <ul class="flex flex-wrap gap-x-6 gap-y-2 text-[13px] text-[#1e293b]/65" aria-label="Propuesta de valor">
+              {propuesta_valor.map((item) => (
+                <li class="flex items-center gap-2"><span class="text-[#0ea5e9]" aria-hidden="true">▸</span><span>{item}</span></li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- SERVICIOS -->
+      <section id="servicios" class="scroll-mt-20 border-t border-[#1e293b]/10 bg-[#f8fafc]">
+        <div class="mx-auto max-w-6xl px-5 py-16 lg:px-8 lg:py-24">
+          <div class="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
+            <div>
+              <p class="eyebrow text-[11px] font-semibold uppercase text-[#0369a1]">Servicios en Córdoba</p>
+              <h2 class="font-display mt-3 text-4xl font-bold uppercase leading-none tracking-tight sm:text-5xl">Fontanería, termos<br class="hidden sm:block" /> y climatización.</h2>
+            </div>
+            <p class="max-w-sm text-sm leading-relaxed text-[#1e293b]/65">Instalación y mantenimiento en viviendas de Córdoba capital. Describe el trabajo por teléfono o WhatsApp y confirma la visita.</p>
+          </div>
+
+          <div class="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            {servicios.map((srv, i) => (
+              <article class={`flex flex-col rounded-[8px] border bg-white p-7 transition hover:shadow-[0_18px_40px_-24px_rgba(30,41,59,0.35)] ${i === 2 ? 'border-[#f97316]/50' : 'border-[#1e293b]/10 hover:border-[#0ea5e9]/60'}`}>
+                <div class="flex items-start justify-between gap-4">
+                  <span class={`flex h-12 w-12 items-center justify-center rounded-[6px] text-white ${i === 2 || i === 4 ? 'bg-[#f97316]' : 'bg-[#1e293b]'}`}>
+                    <svg viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={iconos[i]} /></svg>
+                  </span>
+                  <span class={`font-display text-3xl font-bold ${i === 2 || i === 4 ? 'text-[#f97316]/45' : 'text-[#0ea5e9]/45'}`}>{String(i + 1).padStart(2, '0')}</span>
+                </div>
+                <h3 class="font-display mt-5 text-2xl font-bold uppercase leading-tight tracking-tight">{srv.nombre}</h3>
+                <p class="mt-3 flex-1 text-sm leading-relaxed text-[#1e293b]/70">{srv.descripcion}</p>
+                <div class="mt-6 flex flex-wrap items-center gap-3 border-t border-[#1e293b]/10 pt-5">
+                  <a href={waServicio(srv.nombre)} target="_blank" rel="noopener noreferrer" class={`inline-flex items-center gap-2 rounded-[6px] px-4 py-2.5 text-[13px] font-semibold text-white transition ${i === 2 || i === 4 ? 'bg-[#f97316] hover:bg-[#c2410c]' : 'bg-[#1e293b] hover:bg-[#0369a1]'}`}>Pedir por WhatsApp</a>
+                  <a href={contacto.telefono_enlace} class="text-[13px] font-semibold text-[#1e293b]/75 underline decoration-[#0ea5e9] decoration-2 underline-offset-4 transition hover:text-[#0369a1]">Llamar · {contacto.telefono}</a>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <!-- AEROTERMIA DESTACADO -->
+      <section id="aerotermia" class="scroll-mt-20 bg-[#1e293b] text-white">
+        <div class="mx-auto grid max-w-6xl gap-10 px-5 py-16 lg:grid-cols-12 lg:px-8 lg:py-24">
+          <div class="lg:col-span-7">
+            <p class="eyebrow text-[11px] font-semibold uppercase text-[#fdba74]">Bloque destacado · Aerotermia</p>
+            <h2 class="font-display mt-3 text-4xl font-bold uppercase leading-none tracking-tight sm:text-5xl lg:text-6xl">De caldera de gasoil<br /> a aerotermia.</h2>
+            <p class="mt-6 max-w-xl text-base leading-relaxed text-white/75">
+              Cambio de calderas de gasoil por aerotermia en Córdoba. Antes de sustituir el equipo se comprueba la instalación existente: emisión de calor, circuito de agua y espacio para la unidad de aerotermia.
+            </p>
+            <ul class="mt-7 space-y-3 text-sm leading-relaxed text-white/85">
+              <li class="flex gap-3"><span class="mt-0.5 text-[#f97316]" aria-hidden="true">▸</span><span>Comprobación de radiadores u otros emisores y del circuito de agua de la vivienda.</span></li>
+              <li class="flex gap-3"><span class="mt-0.5 text-[#f97316]" aria-hidden="true">▸</span><span>Espacio para la unidad de aerotermia y punto de instalación en Córdoba.</span></li>
+              <li class="flex gap-3"><span class="mt-0.5 text-[#f97316]" aria-hidden="true">▸</span><span>Sin precios publicados: el importe se confirma tras valorar cada instalación.</span></li>
+            </ul>
+            <div class="mt-9 flex flex-col gap-3 sm:flex-row">
+              <a href={waServicio('Cambio de caldera de gasoil por aerotermia')} target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 rounded-[6px] bg-[#f97316] px-7 py-4 text-sm font-bold text-white transition hover:bg-[#c2410c]">
+                <svg viewBox="0 0 24 24" class="h-5 w-5" fill="currentColor" aria-hidden="true"><path d={whatsappIcono} /></svg>
+                Pedir estudio por WhatsApp · {contacto.telefono}
+              </a>
+              <a href={contacto.telefono_enlace} class="inline-flex items-center justify-center gap-2 rounded-[6px] border border-white/30 px-7 py-4 text-sm font-bold text-white transition hover:border-[#fdba74] hover:text-[#fdba74]">Llamar ahora</a>
+            </div>
+          </div>
+          <aside class="lg:col-span-5">
+            <div class="rounded-[8px] border border-white/15 bg-white/5 p-7">
+              <h3 class="font-display text-2xl font-bold uppercase tracking-tight">Qué comprobar antes del cambio</h3>
+              <ol class="mt-5 space-y-4 text-sm leading-relaxed text-white/80">
+                <li class="flex gap-3"><span class="font-display text-xl font-bold text-[#fdba74]">01</span><span>Emisores actuales: radiadores u otros elementos que reparten el calor en la vivienda.</span></li>
+                <li class="flex gap-3"><span class="font-display text-xl font-bold text-[#fdba74]">02</span><span>Circuito de agua existente y estado de la instalación que alimentaba la caldera de gasoil.</span></li>
+                <li class="flex gap-3"><span class="font-display text-xl font-bold text-[#fdba74]">03</span><span>Ubicación y espacio disponible para la unidad exterior de aerotermia.</span></li>
+              </ol>
+              <p class="mt-6 border-t border-white/10 pt-5 text-sm leading-relaxed text-white/65">
+                Termos, climatización y renovables se estudian en la misma llamada: indica tu zona de Córdoba —Valdeolleros, Santa Rosa, Levante, Fátima o Asomadilla— y describe el trabajo.
+              </p>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- RESEÑAS -->
+      <section id="resenas" class="scroll-mt-20 bg-white">
+        <div class="mx-auto max-w-6xl px-5 py-16 lg:px-8 lg:py-24">
+          <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <div>
+              <p class="eyebrow text-[11px] font-semibold uppercase text-[#0369a1]">Reseñas verificadas en Google</p>
+              <h2 class="font-display mt-3 text-4xl font-bold uppercase leading-none tracking-tight sm:text-5xl">Termos reparados<br class="hidden sm:block" /> en Córdoba.</h2>
+            </div>
+            <p class="font-display text-3xl font-bold text-[#f97316]">{notaMedia} / 5 <span class="text-base font-semibold uppercase tracking-wider text-[#1e293b]/55">· {num_resenas} reseñas</span></p>
+          </div>
+          <div class="mt-10 grid gap-5 md:grid-cols-2">
+            {resenas_destacadas.map((res) => (
+              <blockquote class="flex flex-col justify-between rounded-[8px] border border-[#1e293b]/10 bg-[#f8fafc] p-7">
+                <div>
+                  <span class="text-[#f97316]" aria-label={`${res.valoracion} de 5 estrellas`}>{'★'.repeat(res.valoracion)}</span>
+                  <p class="mt-3 text-[15px] leading-relaxed text-[#1e293b]/85">“{res.texto}”</p>
+                </div>
+                <footer class="mt-6 flex items-center justify-between border-t border-[#1e293b]/10 pt-4 text-[13px]">
+                  <span class="font-semibold">{res.autor}</span>
+                  <span class="rounded-[3px] bg-[#1e293b] px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-[#7dd3fc]">Google</span>
+                </footer>
+              </blockquote>
+            ))}
+          </div>
+          <p class="mt-6 text-[13px] text-[#1e293b]/55">Nota media de {notaMedia} sobre 5 en Google, basada en {num_resenas} reseñas. Se muestran las 2 reseñas destacadas del expediente.</p>
+        </div>
+      </section>
+
+      <!-- ZONAS + UBICACIÓN -->
+      <section id="zonas" class="scroll-mt-20 border-t border-[#1e293b]/10 bg-white">
+        <div class="mx-auto grid max-w-6xl gap-10 px-5 py-16 lg:grid-cols-12 lg:px-8 lg:py-24">
+          <div class="lg:col-span-6">
+            <p class="eyebrow text-[11px] font-semibold uppercase text-[#0369a1]">Zonas de servicio · Córdoba</p>
+            <h2 class="font-display mt-3 text-4xl font-bold uppercase leading-none tracking-tight sm:text-5xl">Trabajo en Córdoba capital<br /> y sus barrios.</h2>
+            <p class="mt-5 max-w-lg text-sm leading-relaxed text-[#1e293b]/70">Servicio en Córdoba capital: Valdeolleros, Santa Rosa, Levante, Fátima y Asomadilla. Confirma la cobertura de tu vivienda por teléfono o WhatsApp.</p>
+            <div class="mt-8 flex flex-wrap gap-2.5">
+              {zonas.map((zona) => (
+                <span class="inline-flex items-center gap-2 rounded-[6px] border border-[#1e293b]/15 bg-[#f8fafc] px-4 py-2.5 text-sm font-semibold">
+                  <svg viewBox="0 0 24 24" class="h-4 w-4 text-[#0ea5e9]" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" /><circle cx="12" cy="10" r="3" /></svg>
+                  {zona}
+                </span>
+              ))}
+            </div>
+            <div class="mt-8 flex flex-wrap gap-3">
+              <a href={waUrl} target="_blank" rel="noopener noreferrer" class="inline-flex justify-center rounded-[6px] bg-[#f97316] px-6 py-3 text-sm font-bold text-white transition hover:bg-[#c2410c]">Consultar mi zona por WhatsApp</a>
+              <a href={contacto.telefono_enlace} class="inline-flex justify-center rounded-[6px] border border-[#1e293b]/25 px-6 py-3 text-sm font-bold transition hover:border-[#0ea5e9] hover:text-[#0369a1]">Llamar ahora</a>
+            </div>
+            <address class="mt-8 text-sm not-italic leading-relaxed text-[#1e293b]/65">
+              <span class="font-semibold text-[#1e293b]">Dirección:</span> {contacto.direccion_texto}<br />
+              <span class="font-semibold text-[#1e293b]">Horario:</span> {contacto.horario_texto}
+            </address>
+          </div>
+          <aside class="lg:col-span-6">
+            <div class="overflow-hidden rounded-[8px] border border-[#1e293b]/10 bg-[#f8fafc]">
+              <iframe
+                title="Mapa: Imfrycor, Calle Ingeniero Antonio Valdenebro, 14006 Córdoba"
+                src="https://www.google.com/maps?q=Calle%20Ingeniero%20Antonio%20Valdenebro%2C%2014006%20C%C3%B3rdoba&output=embed"
+                class="h-72 w-full border-0 grayscale-[30%] transition hover:grayscale-0 sm:h-80"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+              />
+              <div class="flex flex-col gap-3 border-t border-[#1e293b]/10 p-5 sm:flex-row sm:items-center sm:justify-between">
+                <p class="text-sm text-[#1e293b]/70">Calle Ingeniero Antonio Valdenebro, 14006 Córdoba</p>
+                <a href={mapsUrl} target="_blank" rel="noopener noreferrer" class="inline-flex justify-center rounded-[6px] bg-[#1e293b] px-5 py-2.5 text-[13px] font-semibold text-white transition hover:bg-[#0369a1]">Cómo llegar en Google Maps</a>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section id="faq" class="scroll-mt-20 border-t border-[#1e293b]/10 bg-[#f8fafc]">
+        <div class="mx-auto grid max-w-6xl gap-10 px-5 py-16 lg:grid-cols-12 lg:px-8 lg:py-24">
+          <div class="lg:col-span-4">
+            <p class="eyebrow text-[11px] font-semibold uppercase text-[#0369a1]">Preguntas frecuentes</p>
+            <h2 class="font-display mt-3 text-4xl font-bold uppercase leading-none tracking-tight sm:text-5xl">Antes de<br /> llamar.</h2>
+            <p class="mt-5 text-sm leading-relaxed text-[#1e293b]/65">¿No encuentras tu duda? Pregunta directamente por WhatsApp o teléfono en el {contacto.telefono}.</p>
+            <div class="mt-6 flex flex-col gap-3 sm:flex-row lg:flex-col">
+              <a href={waUrl} target="_blank" rel="noopener noreferrer" class="inline-flex justify-center rounded-[6px] bg-[#f97316] px-6 py-3 text-sm font-bold text-white transition hover:bg-[#c2410c]">Preguntar por WhatsApp</a>
+              <a href={contacto.telefono_enlace} class="inline-flex justify-center rounded-[6px] border border-[#1e293b]/25 px-6 py-3 text-sm font-bold transition hover:border-[#0ea5e9] hover:text-[#0369a1]">Llamar · {contacto.telefono}</a>
+            </div>
+          </div>
+          <div class="lg:col-span-8">
+            <div class="divide-y divide-[#1e293b]/10 border-y border-[#1e293b]/10 bg-white px-5 sm:px-7">
+              {faq.map((item) => (
+                <details class="details-faq group py-5">
+                  <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-[15px] font-semibold sm:text-base">
+                    {item.pregunta}
+                    <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-[4px] bg-[#1e293b] font-display text-xl font-semibold leading-none text-[#7dd3fc] transition group-open:rotate-45">+</span>
+                  </summary>
+                  <p class="mt-3 max-w-2xl text-sm leading-relaxed text-[#1e293b]/70">{item.respuesta}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACTO -->
+      <section id="contacto" class="scroll-mt-20 bg-[#1e293b] text-white">
+        <div class="mx-auto grid max-w-6xl gap-10 px-5 py-16 lg:grid-cols-12 lg:px-8 lg:py-24">
+          <div class="lg:col-span-7">
+            <p class="eyebrow text-[11px] font-semibold uppercase text-[#fdba74]">Contacto directo</p>
+            <h2 class="font-display mt-3 text-4xl font-bold uppercase leading-none tracking-tight sm:text-6xl">Cuéntame qué<br /> necesitas.</h2>
+            <p class="mt-5 max-w-lg text-sm leading-relaxed text-white/70 sm:text-base">Escríbeme por WhatsApp o llámame al {contacto.telefono}. Indica el trabajo —fontanería, termo, aerotermia o climatización— y tu zona de Córdoba.</p>
+            <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+              <a href={waUrl} target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 rounded-[6px] bg-[#f97316] px-7 py-4 text-sm font-bold text-white transition hover:bg-[#c2410c]">
+                <svg viewBox="0 0 24 24" class="h-5 w-5" fill="currentColor" aria-hidden="true"><path d={whatsappIcono} /></svg>
+                WhatsApp · {contacto.telefono}
+              </a>
+              <a href={contacto.telefono_enlace} class="inline-flex items-center justify-center gap-2 rounded-[6px] border border-white/30 px-7 py-4 text-sm font-bold text-white transition hover:border-[#fdba74] hover:text-[#fdba74]">Llamar · {contacto.telefono}</a>
+            </div>
+            <div class="mt-8 flex flex-wrap gap-2.5">
+              <a href={contacto.instagram} target="_blank" rel="noopener noreferrer" aria-label="Imfrycor en Instagram (se abre en una pestaña nueva)" class="inline-flex items-center gap-2 rounded-[6px] border border-white/25 px-4 py-2.5 text-[13px] font-semibold transition hover:border-[#7dd3fc] hover:text-[#7dd3fc]">
+                <svg viewBox="0 0 24 24" class="h-4 w-4" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d={socialIconos.instagram} /></svg>
+                Instagram
+              </a>
+              <a href={contacto.facebook} target="_blank" rel="noopener noreferrer" aria-label="Imfrycor en Facebook (se abre en una pestaña nueva)" class="inline-flex items-center gap-2 rounded-[6px] border border-white/25 px-4 py-2.5 text-[13px] font-semibold transition hover:border-[#fdba74] hover:text-[#fdba74]">
+                <svg viewBox="0 0 24 24" class="h-4 w-4" fill="currentColor" aria-hidden="true"><path d={socialIconos.facebook} /></svg>
+                Facebook
+              </a>
+            </div>
+          </div>
+          <aside class="lg:col-span-5">
+            <div class="rounded-[8px] border border-white/15 bg-white/5 p-7">
+              <h3 class="font-display text-2xl font-bold uppercase tracking-tight">Imfrycor</h3>
+              <dl class="mt-5 space-y-4 text-sm">
+                <div>
+                  <dt class="text-[11px] font-semibold uppercase tracking-wider text-white/50">Teléfono / WhatsApp</dt>
+                  <dd class="mt-0.5 font-semibold"><a href={contacto.telefono_enlace} class="hover:text-[#fdba74]">{contacto.telefono}</a></dd>
+                </div>
+                <div>
+                  <dt class="text-[11px] font-semibold uppercase tracking-wider text-white/50">Dirección</dt>
+                  <dd class="mt-0.5 text-white/80">{contacto.direccion_texto}</dd>
+                </div>
+                <div>
+                  <dt class="text-[11px] font-semibold uppercase tracking-wider text-white/50">Zonas de servicio</dt>
+                  <dd class="mt-1.5 flex flex-wrap gap-1.5">
+                    {zonas.map((zona) => <span class="rounded-[3px] bg-white/10 px-2 py-0.5 text-[12px] text-white/85">{zona}</span>)}
+                  </dd>
+                </div>
+                <div>
+                  <dt class="text-[11px] font-semibold uppercase tracking-wider text-white/50">Horario</dt>
+                  <dd class="mt-0.5 text-white/80">{contacto.horario_texto}</dd>
+                </div>
+                <div>
+                  <dt class="text-[11px] font-semibold uppercase tracking-wider text-white/50">Email</dt>
+                  <dd class="mt-0.5"><a href={mailtoUrl} class="font-semibold underline decoration-[#f97316] decoration-2 underline-offset-4 transition hover:text-[#fdba74]">{contacto.email}</a></dd>
+                </div>
+              </dl>
+
+              <form id="form-presupuesto" class="mt-7 border-t border-white/10 pt-6" novalidate={false}>
+                <h4 class="font-display text-xl font-bold uppercase tracking-tight">Pedir presupuesto</h4>
+                <p class="mt-1 text-[13px] text-white/60">O llama directamente. Sin envío automático en esta demostración.</p>
+                <label class="mt-4 block text-[13px] font-semibold text-white/80">
+                  Nombre
+                  <input name="nombre" type="text" required autocomplete="name" placeholder="Tu nombre" class="mt-1.5 w-full rounded-[6px] border border-white/20 bg-[#1e293b] px-4 py-3 text-sm text-white placeholder:text-white/35 focus:border-[#f97316] focus:outline-none" />
+                </label>
+                <label class="mt-3 block text-[13px] font-semibold text-white/80">
+                  Teléfono
+                  <input name="telefono" type="tel" required autocomplete="tel" placeholder="Tu teléfono" class="mt-1.5 w-full rounded-[6px] border border-white/20 bg-[#1e293b] px-4 py-3 text-sm text-white placeholder:text-white/35 focus:border-[#f97316] focus:outline-none" />
+                </label>
+                <label class="mt-3 block text-[13px] font-semibold text-white/80">
+                  Trabajo a realizar
+                  <select name="servicio" required class="mt-1.5 w-full rounded-[6px] border border-white/20 bg-[#1e293b] px-4 py-3 text-sm text-white focus:border-[#f97316] focus:outline-none">
+                    <option value="">Selecciona un trabajo</option>
+                    {servicios.map((srv) => <option value={srv.nombre}>{srv.nombre}</option>)}
+                  </select>
+                </label>
+                <label class="mt-3 block text-[13px] font-semibold text-white/80">
+                  Mensaje
+                  <textarea name="mensaje" rows="3" placeholder="Ej.: termo eléctrico que no calienta en Valdeolleros" class="mt-1.5 w-full rounded-[6px] border border-white/20 bg-[#1e293b] px-4 py-3 text-sm text-white placeholder:text-white/35 focus:border-[#f97316] focus:outline-none"></textarea>
+                </label>
+                <button type="submit" class="mt-4 w-full rounded-[6px] bg-[#f97316] px-6 py-3.5 text-sm font-bold text-white transition hover:bg-[#c2410c]">Enviar solicitud</button>
+                <p id="form-aviso" class="mt-3 hidden rounded-[6px] border border-[#f97316]/50 bg-[#f97316]/10 px-4 py-3 text-[13px] leading-relaxed text-white/85" role="status">
+                  {DEMO_MODE
+                    ? 'Demostración: formulario simulado, sin envío real. Para contactar de verdad, llama al ' + contacto.telefono + ' o escribe por WhatsApp.'
+                    : 'Solicitud preparada. Te contactaremos en el teléfono indicado.'}
+                </p>
+              </form>
+
+              {DEMO_MODE && (
+                <p class="mt-6 rounded-[6px] border border-[#f97316]/40 bg-[#1e293b] px-4 py-3 text-[12px] leading-relaxed text-white/70" role="note">
+                  <span class="font-semibold text-[#fdba74]">Demostración:</span> los botones de WhatsApp y llamada son reales, pero esta web todavía no está publicada en vuestro dominio.
+                </p>
+              )}
+            </div>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-[#111827] text-white/65">
+      <div class="mx-auto flex max-w-6xl flex-col justify-between gap-8 px-5 py-12 lg:flex-row lg:items-center lg:px-8">
+        <div class="space-y-1.5 text-sm">
+          <p class="font-display flex items-center gap-2 text-xl font-bold uppercase tracking-[0.12em] text-white">
+            <span class="flex h-7 w-7 items-center justify-center rounded-[4px] bg-[#1e293b] text-[#7dd3fc]"><svg viewBox="0 0 24 24" class="h-4 w-4" fill="currentColor" aria-hidden="true"><path d="M12 2.7s6.5 7 6.5 11.3a6.5 6.5 0 1 1-13 0C5.5 9.7 12 2.7 12 2.7Z" /></svg></span>
+            Imfrycor
+          </p>
+          <p>Fontanería, termos, climatización, aerotermia y renovables · {contacto.direccion_texto}</p>
+          <p><a href={contacto.telefono_enlace} class="hover:text-[#fdba74]">{contacto.telefono}</a> · <a href={waUrl} target="_blank" rel="noopener noreferrer" class="hover:text-[#7dd3fc]">WhatsApp</a> · <a href={mailtoUrl} class="hover:text-[#f97316]">{contacto.email}</a></p>
+          <p class="text-white/40">{contacto.horario_texto}</p>
+          <div class="flex items-center gap-2 pt-2">
+            <a href={contacto.instagram} target="_blank" rel="noopener noreferrer" aria-label="Imfrycor en Instagram (se abre en una pestaña nueva)" class="inline-flex h-9 w-9 items-center justify-center rounded-[4px] border border-white/20 text-white transition hover:border-[#7dd3fc] hover:text-[#7dd3fc]">
+              <svg viewBox="0 0 24 24" class="h-4 w-4" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d={socialIconos.instagram} /></svg>
+            </a>
+            <a href={contacto.facebook} target="_blank" rel="noopener noreferrer" aria-label="Imfrycor en Facebook (se abre en una pestaña nueva)" class="inline-flex h-9 w-9 items-center justify-center rounded-[4px] border border-white/20 text-white transition hover:border-[#fdba74] hover:text-[#fdba74]">
+              <svg viewBox="0 0 24 24" class="h-4 w-4" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d={socialIconos.facebook} /></svg>
+            </a>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-3">
+          <a href={contacto.telefono_enlace} class="rounded-[6px] border border-white/25 px-5 py-2.5 text-sm font-semibold text-white transition hover:border-[#7dd3fc] hover:text-[#7dd3fc]">Llamar</a>
+          <a href={waUrl} target="_blank" rel="noopener noreferrer" class="rounded-[6px] bg-[#f97316] px-5 py-2.5 text-sm font-bold text-white transition hover:bg-[#c2410c]">WhatsApp</a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- CTA móvil fija -->
+    <div class="fixed inset-x-0 bottom-0 z-30 grid grid-cols-2 gap-px border-t border-white/10 bg-[#1e293b] lg:hidden">
+      <a href={waUrl} target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 bg-[#f97316] px-4 py-3.5 text-center text-sm font-bold text-white">
+        <svg viewBox="0 0 24 24" class="h-4 w-4" fill="currentColor" aria-hidden="true"><path d={whatsappIcono} /></svg>
+        WhatsApp
+      </a>
+      <a href={contacto.telefono_enlace} class="flex items-center justify-center gap-2 px-4 py-3.5 text-center text-sm font-bold text-white">
+        <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={telefonoIcono} /></svg>
+        Llamar
+      </a>
+    </div>
+    <div class="h-[52px] lg:hidden" aria-hidden="true"></div>
+
+    <script is:inline define:vars={{ demoMode: DEMO_MODE, telefono: contacto.telefono }}>
+      const form = document.getElementById('form-presupuesto');
+      const aviso = document.getElementById('form-aviso');
+      if (form && aviso) {
+        form.addEventListener('submit', (event) => {
+          event.preventDefault();
+          if (demoMode) {
+            aviso.classList.remove('hidden');
+            aviso.textContent = 'Demostración: formulario simulado, sin envío real. Para contactar de verdad, llama al ' + telefono + ' o escribe por WhatsApp.';
+          }
+        });
+      }
+    </script>
+  </body>
+</html>
