@@ -2,7 +2,7 @@ Asunto: Propuesta de web demo para Instamacor (sin compromiso)
 
 Hola, equipo de Instamacor:
 
-Vi vuestra ficha en Google (5★ con 25 reseñas) y que ahora mismo no tenéis una web moderna que convierta esas búsquedas en llamadas.
+Vi vuestra ficha en Google (5★ con 25 reseñas, una pasada) y que ahora mismo no tenéis una web moderna que convierta esas búsquedas en llamadas.
 
 Para que podáis verlo en concreto, he montado una web de demostración funcional y rápida para vuestro negocio, preparada para posicionarse en Google y buscadores de IA:
 https://instamacor.pages.dev

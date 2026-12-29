@@ -49,7 +49,7 @@ const whatsapp = [
   `Como ejemplo sin compromiso, he preparado una demo funcional de cómo podría quedar la web de ${nombre} (adaptada a móvil y ordenador, con botones directos a WhatsApp y llamada):`,
   `${url}`,
   ``,
-  `Os adjunto una vista previa de cómo se ve en ambos formatos. Si os encaja la idea, podemos dejarla publicada con vuestro dominio propio en pocos días y sin cuotas mensuales de servidor. ¿Os gustaría que lo comentemos 5 minutos?`,
+  `Os adjunto una vista previa de cómo se ve en ambos formatos. Si os encaja la idea, podemos dejarla publicada con vuestro dominio propio en pocos días (0 €/mes de servidor; si aún no tenéis dominio, son ~8–15 €/año a vuestro nombre). ¿Os gustaría que lo comentemos 5 minutos?`,
 ].join('\n');
 
 const email = [
@@ -64,7 +64,7 @@ const email = [
   ``,
   `Adjunto una captura con la versión de ordenador y móvil.`,
   ``,
-  `Si os gusta el enfoque, podemos adaptarla con vuestras fotos reales y conectarla a vuestro dominio propio (sin cuotas mensuales de servidor). Si queréis, os paso presupuesto cerrado o lo vemos en una llamada de 5 minutos.`,
+  `Si os gusta el enfoque, podemos adaptarla con vuestras fotos reales y conectarla a vuestro dominio propio (0 €/mes de servidor; si aún no tenéis dominio, son ~8–15 €/año a vuestro nombre). Si queréis, os paso presupuesto cerrado o lo vemos en una llamada de 5 minutos.`,
   ``,
   `Un saludo,`,
   `${remitente.nombre}`,
