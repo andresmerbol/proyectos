@@ -7,6 +7,11 @@ const { seo, hero, propuesta_valor, servicios, diferenciadores, zonas, resenas_d
 
 const waUrl = `${contacto.whatsapp_url}?text=${encodeURIComponent('Hola Juan, te escribo desde la web de Instamacor. Querría pedir información sobre un trabajo.')}`;
 const waServicio = (servicio: string) => `${contacto.whatsapp_url}?text=${encodeURIComponent(`Hola Juan, te escribo desde la web de Instamacor. Me interesa: ${servicio}. ¿Puedes darme más información?`)}`;
+const mailtoUrl = `mailto:${contacto.email}`;
+const socialIconos = {
+  instagram: 'M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5Zm5 5.5A4.5 4.5 0 1 0 16.5 12 4.5 4.5 0 0 0 12 7.5Zm0 2A2.5 2.5 0 1 1 9.5 12 2.5 2.5 0 0 1 12 9.5ZM17.25 6a1 1 0 1 0 1 1 1 1 0 0 0-1-1Z',
+  facebook: 'M14 8.5V7a1 1 0 0 1 1-1h2V3h-2.5A3.5 3.5 0 0 0 11 6.5v2H8.5V11H11v10h3V11h2.3l.7-2.5H14Z',
+};
 
 const iconos = [
   // Eléctrica
@@ -404,7 +409,21 @@ const iconos = [
                     <dt class="text-[11px] font-semibold uppercase tracking-wider text-[#f4f1ea]/50">Horario</dt>
                     <dd class="mt-0.5 text-[#f4f1ea]/80">{contacto.horario_texto}</dd>
                   </div>
+                  <div>
+                    <dt class="text-[11px] font-semibold uppercase tracking-wider text-[#f4f1ea]/50">Email</dt>
+                    <dd class="mt-0.5"><a href={mailtoUrl} class="font-semibold underline decoration-[#d98a3d] decoration-2 underline-offset-4 transition hover:text-[#eda45a]">{contacto.email}</a></dd>
+                  </div>
                 </dl>
+                <div class="mt-5 flex flex-wrap gap-2.5 border-t border-white/10 pt-5">
+                  <a href={contacto.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instamacor en Instagram (se abre en una pestaña nueva)" class="inline-flex items-center gap-2 rounded-[4px] border border-white/20 px-4 py-2 text-[13px] font-semibold text-[#f4f1ea] transition hover:border-[#eda45a] hover:text-[#eda45a]">
+                    <svg viewBox="0 0 24 24" class="h-4 w-4" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d={socialIconos.instagram} /></svg>
+                    Instagram
+                  </a>
+                  <a href={contacto.facebook} target="_blank" rel="noopener noreferrer" aria-label="Instamacor en Facebook (se abre en una pestaña nueva)" class="inline-flex items-center gap-2 rounded-[4px] border border-white/20 px-4 py-2 text-[13px] font-semibold text-[#f4f1ea] transition hover:border-[#eda45a] hover:text-[#eda45a]">
+                    <svg viewBox="0 0 24 24" class="h-4 w-4" fill="currentColor" aria-hidden="true"><path d={socialIconos.facebook} /></svg>
+                    Facebook
+                  </a>
+                </div>
                 {DEMO_MODE && (
                   <p class="mt-6 rounded-[4px] border border-[#d98a3d]/40 bg-[#141a21] px-4 py-3 text-[12px] leading-relaxed text-[#f4f1ea]/70" role="note">
                     <span class="font-semibold text-[#eda45a]">Demostración:</span> los botones de WhatsApp y llamada son reales, pero esta web todavía no está publicada en vuestro dominio.
@@ -426,8 +445,16 @@ const iconos = [
             Instamacor
           </p>
           <p>Electricista e instalador · {contacto.direccion_texto}</p>
-          <p><a href={contacto.telefono_enlace} class="hover:text-[#eda45a]">{contacto.telefono}</a> · <a href={waUrl} target="_blank" rel="noopener noreferrer" class="hover:text-[#eda45a]">WhatsApp</a></p>
+          <p><a href={contacto.telefono_enlace} class="hover:text-[#eda45a]">{contacto.telefono}</a> · <a href={waUrl} target="_blank" rel="noopener noreferrer" class="hover:text-[#eda45a]">WhatsApp</a> · <a href={mailtoUrl} class="hover:text-[#eda45a]">{contacto.email}</a></p>
           <p class="text-[#f4f1ea]/40">{contacto.horario_texto}</p>
+          <div class="flex items-center gap-2 pt-2">
+            <a href={contacto.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instamacor en Instagram (se abre en una pestaña nueva)" class="inline-flex h-9 w-9 items-center justify-center rounded-[4px] border border-white/20 text-[#f4f1ea] transition hover:border-[#eda45a] hover:text-[#eda45a]">
+              <svg viewBox="0 0 24 24" class="h-4 w-4" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d={socialIconos.instagram} /></svg>
+            </a>
+            <a href={contacto.facebook} target="_blank" rel="noopener noreferrer" aria-label="Instamacor en Facebook (se abre en una pestaña nueva)" class="inline-flex h-9 w-9 items-center justify-center rounded-[4px] border border-white/20 text-[#f4f1ea] transition hover:border-[#eda45a] hover:text-[#eda45a]">
+              <svg viewBox="0 0 24 24" class="h-4 w-4" fill="currentColor" aria-hidden="true"><path d={socialIconos.facebook} /></svg>
+            </a>
+          </div>
         </div>
         <div class="flex flex-wrap gap-3">
           <a href={contacto.telefono_enlace} class="rounded-[4px] border border-white/25 px-5 py-2.5 text-sm font-semibold text-[#f4f1ea] transition hover:border-[#eda45a] hover:text-[#eda45a]">Llamar</a>

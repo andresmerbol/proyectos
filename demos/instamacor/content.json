@@ -101,9 +101,11 @@
     "telefono_enlace": "tel:+34641481341",
     "whatsapp": "+34641481341",
     "whatsapp_url": "https://wa.me/34641481341",
-    "email": "",
+    "email": "instamacor@gmail.com",
     "direccion_texto": "Zona Norte-Sierra, 14012 Córdoba, España",
-    "horario_texto": "Horario laboral hasta las 18:00 (consultar disponibilidad por teléfono o WhatsApp)"
+    "horario_texto": "Horario laboral hasta las 18:00 (consultar disponibilidad por teléfono o WhatsApp)",
+    "instagram": "https://www.instagram.com/instamacor/",
+    "facebook": "https://www.facebook.com/instamacor"
   },
   "jsonLd": {
     "@context": "https://schema.org",
@@ -111,6 +113,7 @@
     "name": "Instamacor",
     "description": "Electricista e instalador a domicilio en Córdoba capital y Norte-Sierra: instalaciones eléctricas en viviendas, ventiladores de techo, mamparas de baño y montajes en baños y cocinas.",
     "telephone": "+34 641 48 13 41",
+    "email": "instamacor@gmail.com",
     "address": {
       "@type": "PostalAddress",
       "streetAddress": "Zona Norte-Sierra",
@@ -132,6 +135,10 @@
       "reviewCount": 25,
       "bestRating": 5,
       "worstRating": 1
-    }
+    },
+    "sameAs": [
+      "https://www.instagram.com/instamacor/",
+      "https://www.facebook.com/instamacor"
+    ]
   }
 }
