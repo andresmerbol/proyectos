@@ -1,0 +1,492 @@
+---
+import content from '../../content.json';
+import '../styles/global.css';
+
+const DEMO_MODE = true;
+const { seo, hero, propuesta_valor, servicios, diferenciadores, zonas, resenas_destacadas, nota_media_google, num_resenas, faq, contacto, jsonLd } = content;
+
+const notaMedia = nota_media_google.toFixed(1).replace('.', ',');
+const waUrl = `${contacto.whatsapp_url}?text=${encodeURIComponent('Hola, necesito un servicio de cerrajería urgente en Córdoba. ¿Podéis atenderme?')}`;
+const waServicio = (servicio: string) => `${contacto.whatsapp_url}?text=${encodeURIComponent(`Hola, necesito este servicio de cerrajería en Córdoba: ${servicio}.`)}`;
+const mapsUrl = `https://www.google.com/maps?q=${encodeURIComponent(contacto.direccion_texto)}`;
+const mapsEmbed = `https://www.google.com/maps?q=${encodeURIComponent(contacto.direccion_texto)}&output=embed`;
+const mailtoUrl = `mailto:${contacto.email}`;
+
+const whatsappIcono = 'M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20Zm4.4-5.9c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.6.1l-.7.9c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.1-.2 0-.4.1-.5l.5-.6c.1-.2.1-.3 0-.5l-.7-1.6c-.2-.4-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.6 4c1.7.7 2.4.7 3.2.6.5-.1 1.4-.6 1.6-1.2.2-.6.2-1.1.1-1.2 0-.1-.2-.2-.4-.3Z';
+const telefonoIcono = 'M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z';
+const relojIcono = 'M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20Zm0 4a1 1 0 0 0-1 1v5a1 1 0 0 0 .5.9l3.5 2a1 1 0 1 0 1-1.7L13 11.6V7a1 1 0 0 0-1-1Z';
+const pinIcono = 'M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z';
+const checkIcono = 'M20 6 9 17l-5-5';
+const escudoIcono = 'M12 2 4 5v6c0 5 3.4 9.7 8 11 4.6-1.3 8-6 8-11V5l-8-3Z';
+const cocheIcono = 'M5 11l1.5-4.5A2 2 0 0 1 8.4 5h7.2a2 2 0 0 1 1.9 1.5L19 11M4 11h16a1 1 0 0 1 1 1v5h-3M3 17v-5a1 1 0 0 1 1-1m2 6a2 2 0 1 0 4 0m6 0a2 2 0 1 0 4 0H7m6-2h5';
+const llaveIcono = 'M21 2a5 5 0 0 0-4.6 6.9L3 22.3V24h4v-3h3v-3h2.7l1.6-1.6A5 5 0 1 0 21 2Zm0 3.5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3Z';
+const persianaIcono = 'M4 3h16v18H4V3Zm0 6h16M4 13h16M8 3v18M12 3v18M16 3v18';
+const candadoIcono = 'M6 10V7a6 6 0 0 1 12 0v3M5 10h14a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1Zm7 5v3';
+
+const iconosServicio = [llaveIcono, candadoIcono, escudoIcono, cocheIcono, checkIcono, persianaIcono, llaveIcono, candadoIcono];
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{seo.title}</title>
+    <meta name="description" content={seo.description} />
+    <meta name="theme-color" content="#0B4F8C" />
+    {DEMO_MODE && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    <style is:global>
+      :root {
+        --c-azul: #0B4F8C;
+        --c-azul-oscuro: #083c6b;
+        --c-antracita: #0F172A;
+        --c-ambar: #B45309;
+        --c-ambar-claro: #D97706;
+        --c-ambar-sobre-oscuro: #F59E0B;
+      }
+      html { scroll-behavior: smooth; }
+      .font-display { font-family: "Archivo", ui-sans-serif, system-ui, sans-serif; }
+      .font-body { font-family: "Inter", ui-sans-serif, system-ui, sans-serif; }
+      .eyebrow { letter-spacing: 0.2em; }
+      .rejilla-sutil {
+        background-image:
+          linear-gradient(to right, rgba(11, 79, 140, 0.07) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(11, 79, 140, 0.07) 1px, transparent 1px);
+        background-size: 48px 48px;
+      }
+      .details-faq summary::-webkit-details-marker { display: none; }
+      details[open] .faq-mas { transform: rotate(45deg); }
+    </style>
+  </head>
+  <body class="font-body min-h-screen bg-white text-[#0F172A] antialiased">
+    {DEMO_MODE && (
+      <div class="bg-[#0F172A] px-5 py-2 text-center text-[11px] font-medium uppercase tracking-[0.14em] text-white/80">
+        Propuesta de demostración temporal · No publicada
+      </div>
+    )}
+
+    <!-- HEADER FIJO -->
+    <header class="sticky top-0 z-30 border-b border-[#0F172A]/10 bg-white/95 backdrop-blur">
+      <div class="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-5 lg:px-8">
+        <a href="#top" class="flex items-center gap-2.5">
+          <span class="flex h-9 w-9 items-center justify-center rounded-md bg-[#0B4F8C] text-white">
+            <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={llaveIcono} /></svg>
+          </span>
+          <span class="leading-tight">
+            <span class="font-display block text-[15px] font-extrabold uppercase tracking-tight text-[#0F172A] sm:text-base">Fausto Ramos</span>
+            <span class="block text-[11px] font-medium uppercase tracking-wider text-[#0B4F8C]">Cerrajeros Córdoba</span>
+          </span>
+        </a>
+        <nav class="hidden items-center gap-6 text-[13px] font-semibold text-[#0F172A]/80 lg:flex" aria-label="Navegación principal">
+          <a href="#servicios" class="transition hover:text-[#0B4F8C]">Servicios</a>
+          <a href="#zonas" class="transition hover:text-[#0B4F8C]">Zonas</a>
+          <a href="#resenas" class="transition hover:text-[#0B4F8C]">Reseñas</a>
+          <a href="#faq" class="transition hover:text-[#0B4F8C]">Preguntas</a>
+          <a href="#contacto" class="transition hover:text-[#0B4F8C]">Contacto</a>
+        </nav>
+        <div class="flex items-center gap-2">
+          <a href={contacto.telefono_enlace} class="hidden items-center gap-2 rounded-md bg-[#0B4F8C] px-4 py-2.5 text-[13px] font-bold text-white transition hover:bg-[#083c6b] sm:inline-flex" aria-label={`Llamar al ${contacto.telefono}`}>
+            <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={telefonoIcono} /></svg>
+            {contacto.telefono}
+          </a>
+          <a href={waUrl} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-md border-2 border-[#0B4F8C] px-3.5 py-2 text-[13px] font-bold text-[#0B4F8C] transition hover:bg-[#0B4F8C] hover:text-white sm:px-4" aria-label="Escribir por WhatsApp">
+            <svg viewBox="0 0 24 24" class="h-4 w-4" fill="currentColor" aria-hidden="true"><path d={whatsappIcono} /></svg>
+            WhatsApp
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- HERO -->
+      <section class="relative overflow-hidden bg-[#0F172A] text-white">
+        <div class="rejilla-sutil absolute inset-0 opacity-40" aria-hidden="true"></div>
+        <div class="relative mx-auto grid max-w-6xl gap-10 px-4 pb-14 pt-9 sm:px-5 lg:grid-cols-12 lg:items-center lg:gap-10 lg:px-8 lg:pb-20 lg:pt-16">
+          <div class="lg:col-span-7">
+            <p class="inline-flex items-center gap-2 rounded-full border border-[#F59E0B]/50 bg-[#0F172A] px-3.5 py-1.5 text-[12px] font-semibold uppercase tracking-wider text-[#F59E0B]">
+              <span class="relative flex h-2.5 w-2.5" aria-hidden="true">
+                <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#F59E0B] opacity-60"></span>
+                <span class="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#F59E0B]"></span>
+              </span>
+              Abierto 24h · Llegada en 20–30 min
+            </p>
+            <h1 class="font-display mt-5 text-4xl font-extrabold leading-[1.02] tracking-tight sm:text-5xl lg:text-6xl">
+              {hero.titular}
+            </h1>
+            <p class="mt-5 max-w-xl text-base leading-relaxed text-slate-200 sm:text-lg">{hero.subtitulo}</p>
+
+            <div class="mt-7 flex flex-col gap-3 sm:flex-row">
+              <a href={contacto.telefono_enlace} class="inline-flex items-center justify-center gap-2.5 rounded-lg bg-[#F59E0B] px-6 py-4 text-base font-extrabold text-[#0F172A] shadow-lg shadow-black/20 transition hover:bg-[#FBBF24]" aria-label={`Llamar ahora al ${contacto.telefono}`}>
+                <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={telefonoIcono} /></svg>
+                Llamar · {contacto.telefono}
+              </a>
+              <a href={waUrl} target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2.5 rounded-lg border-2 border-white/70 px-6 py-4 text-base font-bold text-white transition hover:border-white hover:bg-white hover:text-[#0F172A]">
+                <svg viewBox="0 0 24 24" class="h-5 w-5" fill="currentColor" aria-hidden="true"><path d={whatsappIcono} /></svg>
+                WhatsApp
+              </a>
+            </div>
+
+            <p class="mt-4 text-sm text-slate-200">
+              ¿Prefieres llamar a fijo? Llama al <a href={contacto.telefono_fijo_enlace} class="font-semibold text-white underline decoration-[#F59E0B] decoration-2 underline-offset-4 hover:text-[#F59E0B]">{contacto.telefono_fijo}</a>
+            </p>
+
+            <div class="mt-7 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-slate-200">
+              <span class="inline-flex items-center gap-1.5"><span class="text-[#F59E0B]" aria-hidden="true">★★★★★</span> <strong class="text-white">{notaMedia} / 5</strong> en Google</span>
+              <span>{num_resenas} reseñas verificadas</span>
+              <span>·</span>
+              <span>{contacto.horario_texto}</span>
+            </div>
+          </div>
+
+          <!-- Tarjeta de confianza -->
+          <div class="lg:col-span-5">
+            <div class="rounded-xl border border-white/15 bg-white p-6 text-[#0F172A] shadow-2xl">
+              <p class="eyebrow text-[11px] font-bold uppercase text-[#0B4F8C]">Urgencias en Córdoba</p>
+              <p class="font-display mt-2 text-3xl font-extrabold text-[#0F172A]">{notaMedia}★ <span class="text-lg font-bold text-[#0F172A]">· {num_resenas} reseñas</span></p>
+              <p class="mt-1 text-sm text-[#0F172A]/80">en Google</p>
+              <ul class="mt-5 space-y-3 border-t border-[#0F172A]/10 pt-5 text-sm font-medium">
+                <li class="flex items-start gap-3">
+                  <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#0B4F8C] text-white"><svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={checkIcono} /></svg></span>
+                  Servicio 24 horas · 365 días al año
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#0B4F8C] text-white"><svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={cocheIcono} /></svg></span>
+                  Taller móvil equipado · material en menos de 2 h
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#0B4F8C] text-white"><svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={checkIcono} /></svg></span>
+                  Apertura sin romper la puerta
+                </li>
+              </ul>
+              <div class="mt-5 border-t border-[#0F172A]/10 pt-5">
+                <a href={contacto.telefono_enlace} class="font-display block rounded-lg bg-[#0B4F8C] px-5 py-3.5 text-center text-lg font-extrabold tracking-wide text-white transition hover:bg-[#083c6b]">{contacto.telefono}</a>
+                <a href={contacto.telefono_fijo_enlace} class="mt-2 block rounded-lg border-2 border-[#0F172A]/20 px-5 py-2.5 text-center text-sm font-bold text-[#0F172A] transition hover:border-[#0B4F8C] hover:text-[#0B4F8C]">Fijo · {contacto.telefono_fijo}</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- BLOQUE DE CONFIANZA -->
+      <section aria-label="Confianza" class="border-b border-[#0F172A]/10 bg-white">
+        <div class="mx-auto grid max-w-6xl grid-cols-2 divide-x divide-[#0F172A]/10 px-4 sm:px-5 lg:grid-cols-4 lg:px-8">
+          <div class="px-2 py-6 text-center">
+            <p class="font-display text-4xl font-extrabold text-[#B45309]">{notaMedia}★</p>
+            <p class="mt-1 text-[12px] font-semibold uppercase tracking-wider text-[#0F172A]/80">Google · {num_resenas} reseñas</p>
+          </div>
+          <div class="px-2 py-6 text-center">
+            <p class="font-display text-4xl font-extrabold text-[#0B4F8C]">20–30 <span class="text-2xl">min</span></p>
+            <p class="mt-1 text-[12px] font-semibold uppercase tracking-wider text-[#0F172A]/80">Llegada en Córdoba</p>
+          </div>
+          <div class="border-t border-[#0F172A]/10 px-2 py-6 text-center lg:border-t-0">
+            <p class="font-display text-4xl font-extrabold text-[#0B4F8C]">24/7</p>
+            <p class="mt-1 text-[12px] font-semibold uppercase tracking-wider text-[#0F172A]/80">365 días · festivos</p>
+          </div>
+          <div class="border-t border-[#0F172A]/10 px-2 py-6 text-center lg:border-t-0">
+            <p class="font-display text-4xl font-extrabold text-[#B45309]">0 <span class="text-2xl">roturas</span></p>
+            <p class="mt-1 text-[12px] font-semibold uppercase tracking-wider text-[#0F172A]/80">Apertura limpia</p>
+          </div>
+        </div>
+        <div class="mx-auto max-w-6xl px-4 pb-6 sm:px-5 lg:px-8">
+          <ul class="flex flex-wrap gap-x-6 gap-y-2 text-[13px] text-[#0F172A]/85" aria-label="Motivos para elegirnos">
+            {propuesta_valor.map((item) => (
+              <li class="flex items-start gap-2">
+                <span class="mt-1 text-[#B45309]" aria-hidden="true">▸</span><span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <!-- SERVICIOS -->
+      <section id="servicios" class="scroll-mt-20 bg-[#F1F5F9]">
+        <div class="mx-auto max-w-6xl px-4 py-14 sm:px-5 lg:px-8 lg:py-20">
+          <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <div>
+              <p class="eyebrow text-[11px] font-bold uppercase text-[#B45309]">Servicios de cerrajería</p>
+              <h2 class="font-display mt-2 text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl">Qué hacemos en Córdoba</h2>
+            </div>
+            <p class="max-w-sm text-sm leading-relaxed text-[#0F172A]/80">Llamada directa con atención técnica. Dinos qué pasa y te decimos cómo actuamos antes de acudir.</p>
+          </div>
+
+          <div class="mt-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {servicios.map((srv, i) => (
+              <article class="flex flex-col rounded-xl border border-[#0F172A]/10 bg-white p-5 transition hover:border-[#0B4F8C] hover:shadow-lg">
+                <div class="flex items-start justify-between gap-3">
+                  <span class="flex h-11 w-11 items-center justify-center rounded-lg bg-[#0B4F8C] text-white">
+                    <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={iconosServicio[i]} /></svg>
+                  </span>
+                  <span class="font-display text-2xl font-extrabold text-[#0B4F8C]/30" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                </div>
+                <h3 class="font-display mt-4 text-lg font-bold leading-snug text-[#0F172A]">{srv.nombre}</h3>
+                <p class="mt-2 flex-1 text-sm leading-relaxed text-[#0F172A]/80">{srv.descripcion}</p>
+                <div class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-[#0F172A]/10 pt-4">
+                  <a href={waServicio(srv.nombre)} target="_blank" rel="noopener noreferrer" class="text-[13px] font-bold text-[#0B4F8C] underline decoration-2 underline-offset-4 hover:text-[#083c6b]">Pedir por WhatsApp</a>
+                  <a href={contacto.telefono_enlace} class="text-[13px] font-bold text-[#B45309] underline decoration-2 underline-offset-4 hover:text-[#92400E]">Llamar</a>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <!-- DIFERENCIADORES -->
+      <section class="bg-[#0B4F8C] text-white">
+        <div class="mx-auto grid max-w-6xl gap-8 px-4 py-14 sm:px-5 lg:grid-cols-12 lg:px-8 lg:py-16">
+          <div class="lg:col-span-5">
+            <p class="eyebrow text-[11px] font-bold uppercase text-[#FDE68A]">Por qué llamarnos</p>
+            <h2 class="font-display mt-2 text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl">Cerrajeros acreditados, sin sorpresas</h2>
+            <p class="mt-4 text-sm leading-relaxed text-blue-50 sm:text-base">Equipo cualificado y acreditado contra el intrusismo laboral. Atendemos con taller móvil equipado y reponemos material especial en menos de 2 horas.</p>
+            <div class="mt-6 flex flex-col gap-3 sm:flex-row">
+              <a href={contacto.telefono_enlace} class="inline-flex items-center justify-center gap-2 rounded-lg bg-white px-6 py-3.5 text-sm font-extrabold text-[#0B4F8C] transition hover:bg-blue-50">
+                <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={telefonoIcono} /></svg>
+                Llamar ahora
+              </a>
+              <a href="#contacto" class="inline-flex items-center justify-center rounded-lg border-2 border-white/70 px-6 py-3.5 text-sm font-bold text-white transition hover:bg-white/10">Pedir presupuesto</a>
+            </div>
+          </div>
+          <ul class="grid gap-3 sm:grid-cols-2 lg:col-span-7">
+            {diferenciadores.map((item) => (
+              <li class="flex items-start gap-3 rounded-lg bg-white/10 p-4 text-sm font-medium leading-snug">
+                <span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#F59E0B] text-[#0F172A]"><svg viewBox="0 0 24 24" class="h-3 w-3" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={checkIcono} /></svg></span>
+                {item}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <!-- RESEÑAS -->
+      <section id="resenas" class="scroll-mt-20 bg-white">
+        <div class="mx-auto max-w-6xl px-4 py-14 sm:px-5 lg:px-8 lg:py-20">
+          <div class="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+            <div>
+              <p class="eyebrow text-[11px] font-bold uppercase text-[#B45309]">Reseñas verificadas en Google</p>
+              <h2 class="font-display mt-2 text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl">Lo que dicen nuestros clientes</h2>
+            </div>
+            <p class="font-display text-3xl font-extrabold text-[#B45309]">{notaMedia} / 5 <span class="font-body text-sm font-semibold text-[#0F172A]/80">· {num_resenas} reseñas en Google</span></p>
+          </div>
+          <div class="mt-8 grid gap-5 md:grid-cols-2">
+            {resenas_destacadas.map((res) => (
+              <blockquote class="flex flex-col justify-between rounded-xl border border-[#0F172A]/10 bg-[#F1F5F9] p-6 sm:p-7">
+                <div>
+                  <span class="text-[#B45309]" aria-label={`${res.valoracion} de 5 estrellas`}>{'★'.repeat(res.valoracion)}</span>
+                  <p class="mt-3 text-[15px] leading-relaxed text-[#0F172A]">“{res.texto}”</p>
+                </div>
+                <footer class="mt-6 flex items-center justify-between border-t border-[#0F172A]/10 pt-4 text-[13px]">
+                  <span class="font-bold text-[#0F172A]">{res.autor}</span>
+                  <span class="rounded bg-[#0B4F8C] px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider text-white">Google</span>
+                </footer>
+              </blockquote>
+            ))}
+          </div>
+          <p class="mt-5 text-[13px] text-[#0F172A]/75">Nota media de {notaMedia} sobre 5 en Google, basada en {num_resenas} reseñas verificadas.</p>
+        </div>
+      </section>
+
+      <!-- ZONAS + MAPA -->
+      <section id="zonas" class="scroll-mt-20 border-t border-[#0F172A]/10 bg-[#F1F5F9]">
+        <div class="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-5 lg:grid-cols-12 lg:px-8 lg:py-20">
+          <div class="lg:col-span-6">
+            <p class="eyebrow text-[11px] font-bold uppercase text-[#B45309]">Cobertura · Córdoba y provincia</p>
+            <h2 class="font-display mt-2 text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl">Dónde prestamos servicio</h2>
+            <p class="mt-4 max-w-lg text-sm leading-relaxed text-[#0F172A]/80">Córdoba capital y principales municipios de la provincia. Confirma tu zona por teléfono o WhatsApp y te indicamos el tiempo de llegada.</p>
+            <ul class="mt-6 grid gap-2.5 sm:grid-cols-2">
+              {zonas.map((zona) => (
+                <li class="flex items-start gap-2.5 rounded-lg border border-[#0F172A]/10 bg-white px-3.5 py-3 text-sm font-semibold text-[#0F172A]">
+                  <svg viewBox="0 0 24 24" class="mt-0.5 h-4 w-4 shrink-0 text-[#0B4F8C]" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={pinIcono} /><circle cx="12" cy="10" r="3" /></svg>
+                  <span>{zona}</span>
+                </li>
+              ))}
+            </ul>
+            <div class="mt-7 flex flex-wrap gap-3">
+              <a href={waUrl} target="_blank" rel="noopener noreferrer" class="inline-flex justify-center rounded-lg bg-[#0B4F8C] px-6 py-3 text-sm font-bold text-white transition hover:bg-[#083c6b]">Consultar mi zona por WhatsApp</a>
+              <a href={contacto.telefono_enlace} class="inline-flex justify-center rounded-lg border-2 border-[#0B4F8C] px-6 py-3 text-sm font-bold text-[#0B4F8C] transition hover:bg-[#0B4F8C] hover:text-white">Llamar · {contacto.telefono}</a>
+            </div>
+          </div>
+          <aside class="lg:col-span-6">
+            <div class="overflow-hidden rounded-xl border border-[#0F172A]/10 bg-white">
+              <iframe
+                title="Mapa de Cerrajeros Córdoba Fausto Ramos, Calle Zona Verde, 6, 14012 Córdoba"
+                src={mapsEmbed}
+                class="h-72 w-full border-0 grayscale-[30%] transition hover:grayscale-0 sm:h-80"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+              />
+              <div class="flex flex-col gap-3 border-t border-[#0F172A]/10 p-5 sm:flex-row sm:items-center sm:justify-between">
+                <div class="text-sm">
+                  <p class="font-bold text-[#0F172A]">Cerrajeros Córdoba · Fausto Ramos</p>
+                  <p class="text-[#0F172A]/80">{contacto.direccion_texto}</p>
+                  <p class="mt-1 text-[13px] font-medium text-[#0B4F8C]">{contacto.horario_texto}</p>
+                </div>
+                <a href={mapsUrl} target="_blank" rel="noopener noreferrer" class="inline-flex justify-center rounded-lg bg-[#0B4F8C] px-5 py-2.5 text-[13px] font-bold text-white transition hover:bg-[#083c6b]">Cómo llegar en Google Maps</a>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section id="faq" class="scroll-mt-20 bg-white">
+        <div class="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-5 lg:grid-cols-12 lg:px-8 lg:py-20">
+          <div class="lg:col-span-4">
+            <p class="eyebrow text-[11px] font-bold uppercase text-[#B45309]">Preguntas frecuentes</p>
+            <h2 class="font-display mt-2 text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl">Dudas antes de llamar</h2>
+            <p class="mt-4 text-sm leading-relaxed text-[#0F172A]/80">Si no resuelves tu duda aquí, llámanos al {contacto.telefono} o escribe por WhatsApp.</p>
+            <div class="mt-6 flex flex-col gap-3">
+              <a href={contacto.telefono_enlace} class="inline-flex justify-center rounded-lg bg-[#0B4F8C] px-6 py-3 text-sm font-bold text-white transition hover:bg-[#083c6b]">Llamar · {contacto.telefono}</a>
+              <a href={waUrl} target="_blank" rel="noopener noreferrer" class="inline-flex justify-center rounded-lg border-2 border-[#0B4F8C] px-6 py-3 text-sm font-bold text-[#0B4F8C] transition hover:bg-[#0B4F8C] hover:text-white">Preguntar por WhatsApp</a>
+            </div>
+          </div>
+          <div class="lg:col-span-8">
+            <div class="divide-y divide-[#0F172A]/10 rounded-xl border border-[#0F172A]/10 bg-[#F1F5F9] px-5 sm:px-7">
+              {faq.map((item) => (
+                <details class="details-faq group py-5">
+                  <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-[15px] font-bold text-[#0F172A] sm:text-base">
+                    {item.pregunta}
+                    <span class="faq-mas flex h-7 w-7 shrink-0 items-center justify-center rounded bg-[#0B4F8C] text-xl leading-none text-white transition" aria-hidden="true">+</span>
+                  </summary>
+                  <p class="mt-3 max-w-2xl text-sm leading-relaxed text-[#0F172A]/85">{item.respuesta}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACTO + FORMULARIO -->
+      <section id="contacto" class="scroll-mt-20 bg-[#0F172A] text-white">
+        <div class="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-5 lg:grid-cols-12 lg:px-8 lg:py-20">
+          <div class="lg:col-span-6">
+            <p class="eyebrow text-[11px] font-bold uppercase text-[#F59E0B]">Contacto urgente 24h</p>
+            <h2 class="font-display mt-2 text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl">Cuéntanos qué necesitas</h2>
+            <p class="mt-4 max-w-lg text-sm leading-relaxed text-slate-200 sm:text-base">Urgencias, noches, festivos y fines de semana: llamada directa con atención técnica en cerrajería. Indica tu dirección y el problema y te orientamos.</p>
+            <div class="mt-7 flex flex-col gap-3 sm:flex-row">
+              <a href={contacto.telefono_enlace} class="inline-flex items-center justify-center gap-2 rounded-lg bg-[#F59E0B] px-6 py-4 text-base font-extrabold text-[#0F172A] transition hover:bg-[#FBBF24]">
+                <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={telefonoIcono} /></svg>
+                Llamar · {contacto.telefono}
+              </a>
+              <a href={waUrl} target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 rounded-lg border-2 border-white/70 px-6 py-4 text-base font-bold text-white transition hover:border-white hover:bg-white hover:text-[#0F172A]">
+                <svg viewBox="0 0 24 24" class="h-5 w-5" fill="currentColor" aria-hidden="true"><path d={whatsappIcono} /></svg>
+                WhatsApp
+              </a>
+            </div>
+
+            <dl class="mt-8 grid gap-4 text-sm sm:grid-cols-2">
+              <div class="rounded-lg border border-white/15 bg-white/5 p-4">
+                <dt class="text-[11px] font-bold uppercase tracking-wider text-slate-300">Móvil / urgencias</dt>
+                <dd class="mt-1 font-bold"><a href={contacto.telefono_enlace} class="underline decoration-[#F59E0B] decoration-2 underline-offset-4 hover:text-[#F59E0B]">{contacto.telefono}</a></dd>
+              </div>
+              <div class="rounded-lg border border-white/15 bg-white/5 p-4">
+                <dt class="text-[11px] font-bold uppercase tracking-wider text-slate-300">Teléfono fijo</dt>
+                <dd class="mt-1 font-bold"><a href={contacto.telefono_fijo_enlace} class="underline decoration-[#F59E0B] decoration-2 underline-offset-4 hover:text-[#F59E0B]">{contacto.telefono_fijo}</a></dd>
+              </div>
+              <div class="rounded-lg border border-white/15 bg-white/5 p-4">
+                <dt class="text-[11px] font-bold uppercase tracking-wider text-slate-300">Email</dt>
+                <dd class="mt-1 break-all text-[13px] font-semibold"><a href={mailtoUrl} class="underline decoration-[#F59E0B] decoration-2 underline-offset-4 hover:text-[#F59E0B]">{contacto.email}</a></dd>
+              </div>
+              <div class="rounded-lg border border-white/15 bg-white/5 p-4">
+                <dt class="text-[11px] font-bold uppercase tracking-wider text-slate-300">Dirección y horario</dt>
+                <dd class="mt-1 text-[13px] leading-relaxed text-slate-100">{contacto.direccion_texto}<br />{contacto.horario_texto}</dd>
+              </div>
+            </dl>
+          </div>
+
+          <aside class="lg:col-span-6">
+            <div class="rounded-xl border border-white/15 bg-white/5 p-6 sm:p-7">
+              <h3 class="font-display text-2xl font-extrabold tracking-tight">Pedir presupuesto</h3>
+              <p class="mt-1 text-[13px] text-slate-300">Te llamamos para valorar el trabajo. Sin envío automático en esta demostración.</p>
+              <form id="form-presupuesto" class="mt-5" novalidate={false}>
+                <label class="block text-[13px] font-semibold text-slate-100">
+                  Nombre
+                  <input name="nombre" type="text" required autocomplete="name" placeholder="Tu nombre" class="mt-1.5 w-full rounded-lg border border-white/25 bg-[#0F172A] px-4 py-3 text-sm text-white placeholder:text-slate-400 focus:border-[#F59E0B] focus:outline-none focus:ring-2 focus:ring-[#F59E0B]/40" />
+                </label>
+                <label class="mt-3 block text-[13px] font-semibold text-slate-100">
+                  Teléfono
+                  <input name="telefono" type="tel" required autocomplete="tel" placeholder="Tu teléfono" class="mt-1.5 w-full rounded-lg border border-white/25 bg-[#0F172A] px-4 py-3 text-sm text-white placeholder:text-slate-400 focus:border-[#F59E0B] focus:outline-none focus:ring-2 focus:ring-[#F59E0B]/40" />
+                </label>
+                <label class="mt-3 block text-[13px] font-semibold text-slate-100">
+                  Servicio
+                  <select name="servicio" required class="mt-1.5 w-full rounded-lg border border-white/25 bg-[#0F172A] px-4 py-3 text-sm text-white focus:border-[#F59E0B] focus:outline-none focus:ring-2 focus:ring-[#F59E0B]/40">
+                    <option value="">Selecciona un servicio</option>
+                    {servicios.map((srv) => <option value={srv.nombre}>{srv.nombre}</option>)}
+                  </select>
+                </label>
+                <label class="mt-3 block text-[13px] font-semibold text-slate-100">
+                  Mensaje
+                  <textarea name="mensaje" rows="3" placeholder="Ej.: puerta cerrada con llaves dentro en Centro, Córdoba" class="mt-1.5 w-full rounded-lg border border-white/25 bg-[#0F172A] px-4 py-3 text-sm text-white placeholder:text-slate-400 focus:border-[#F59E0B] focus:outline-none focus:ring-2 focus:ring-[#F59E0B]/40"></textarea>
+                </label>
+                <button type="submit" class="mt-4 w-full rounded-lg bg-[#F59E0B] px-6 py-3.5 text-sm font-extrabold text-[#0F172A] transition hover:bg-[#FBBF24]">Enviar solicitud</button>
+                <p id="form-aviso" class="mt-3 hidden rounded-lg border border-[#F59E0B]/60 bg-[#F59E0B]/10 px-4 py-3 text-[13px] leading-relaxed text-white" role="status" aria-live="polite">
+                  {DEMO_MODE
+                    ? 'Demostración: formulario simulado, sin envío real. Para contactar de verdad, llama al ' + contacto.telefono + ' o escribe por WhatsApp.'
+                    : 'Solicitud preparada. Te contactaremos en el teléfono indicado.'}
+                </p>
+              </form>
+              {DEMO_MODE && (
+                <p class="mt-5 rounded-lg border border-[#F59E0B]/50 bg-[#0F172A] px-4 py-3 text-[12px] leading-relaxed text-slate-200" role="note">
+                  <span class="font-bold text-[#F59E0B]">Demostración:</span> los botones de llamada y WhatsApp funcionan, pero esta web todavía no está publicada en vuestro dominio.
+                </p>
+              )}
+            </div>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-[#0F172A] pb-24 text-slate-300 lg:pb-0">
+      <div class="mx-auto flex max-w-6xl flex-col justify-between gap-6 border-t border-white/10 px-4 py-10 sm:px-5 lg:flex-row lg:items-center lg:px-8">
+        <div class="space-y-1.5 text-sm">
+          <p class="font-display flex items-center gap-2 text-lg font-extrabold uppercase tracking-tight text-white">
+            <span class="flex h-7 w-7 items-center justify-center rounded bg-[#0B4F8C] text-white"><svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={llaveIcono} /></svg></span>
+            Cerrajeros Córdoba · Fausto Ramos
+          </p>
+          <p>{contacto.direccion_texto}</p>
+          <p>
+            <a href={contacto.telefono_enlace} class="font-semibold text-white hover:text-[#F59E0B]">{contacto.telefono}</a>
+            {' · '}
+            <a href={contacto.telefono_fijo_enlace} class="font-semibold text-white hover:text-[#F59E0B]">{contacto.telefono_fijo}</a>
+            {' · '}
+            <a href={mailtoUrl} class="hover:text-[#F59E0B]">{contacto.email}</a>
+          </p>
+          <p class="text-slate-400">{contacto.horario_texto}</p>
+        </div>
+        <div class="flex flex-wrap gap-3">
+          <a href={contacto.telefono_enlace} class="rounded-lg bg-[#F59E0B] px-5 py-3 text-sm font-extrabold text-[#0F172A] transition hover:bg-[#FBBF24]">Llamar ahora</a>
+          <a href={waUrl} target="_blank" rel="noopener noreferrer" class="rounded-lg border-2 border-white/50 px-5 py-3 text-sm font-bold text-white transition hover:border-white">WhatsApp</a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- BARRA FIJA INFERIOR MÓVIL -->
+    <div class="fixed inset-x-0 bottom-0 z-30 grid grid-cols-2 gap-px border-t border-white/10 bg-[#0F172A] lg:hidden" role="navigation" aria-label="Contacto rápido">
+      <a href={contacto.telefono_enlace} class="flex items-center justify-center gap-1.5 bg-[#F59E0B] px-2 py-3.5 text-center text-[13px] font-extrabold text-[#0F172A]">
+        <svg viewBox="0 0 24 24" class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={telefonoIcono} /></svg>
+        Llamar · 618 118 900
+      </a>
+      <a href={waUrl} target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-1.5 bg-[#0B4F8C] px-2 py-3.5 text-center text-[13px] font-extrabold text-white">
+        <svg viewBox="0 0 24 24" class="h-5 w-5" fill="currentColor" aria-hidden="true"><path d={whatsappIcono} /></svg>
+        WhatsApp
+      </a>
+    </div>
+
+    <script is:inline define:vars={{ demoMode: DEMO_MODE, telefono: contacto.telefono }}>
+      const form = document.getElementById('form-presupuesto');
+      const aviso = document.getElementById('form-aviso');
+      if (form && aviso) {
+        form.addEventListener('submit', (event) => {
+          event.preventDefault();
+          if (demoMode) {
+            aviso.classList.remove('hidden');
+            aviso.textContent = 'Demostración: formulario simulado, sin envío real. Para contactar de verdad, llama al ' + telefono + ' o escribe por WhatsApp.';
+          }
+        });
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,65 @@
+﻿{
+  "slug": "fausto-ramos",
+  "nombre": "Cerrajeros Córdoba · Fausto Ramos",
+  "nombre_comercial_maps": "Cerrajero Fausto Ramos",
+  "titular": "Fausto Javier Ramos Paz",
+  "sector": "Cerrajería urgente 24 horas y seguridad",
+  "ciudad": "Córdoba",
+  "direccion": "Calle Zona Verde, 6, Nte. Sierra, 14012 Córdoba",
+  "zonas": [
+    "Córdoba capital (El Brillante, Norte Sierra, Centro, Santa Rosa, Levante, Poniente)",
+    "Alcolea y El Higuerón",
+    "La Carlota y Fernán-Núñez",
+    "Montilla y Aguilar de la Frontera",
+    "Lucena, Cabra y Puente Genil",
+    "Montoro, El Carpio, Villafranca y Posadas",
+    "Resto de la provincia de Córdoba"
+  ],
+  "telefono": "+34 618 118 900",
+  "telefono_fijo": "+34 957 403 123",
+  "whatsapp": "+34 618 118 900",
+  "email": "administracion@multiservicioselsanto.com",
+  "web_actual": "https://cerrajeroscordoba.info/",
+  "estado_web_actual": "Dominio excelente pero con SEO antiguo (muros de texto y listado masivo de pueblos en footer), texto amarillo ilegible sobre fondo claro y sin botones rápidos de urgencia ni reseñas visibles",
+  "horario": "Abierto 24 horas · 365 días al año (urgencias, noches y festivos)",
+  "tiempo_llegada": "20 a 30 minutos en Córdoba capital",
+  "nota_media_google": 4.8,
+  "num_resenas": 178,
+  "equipo_mencionado": ["Fausto", "Juan"],
+  "diferenciales": [
+    "Llegada rápida en 20–30 minutos para urgencias en Córdoba",
+    "Taller móvil equipado; reposición de material especial en menos de 2 horas",
+    "Aperturas limpias con herramientas profesionales para no dañar la puerta",
+    "Equipo cualificado y acreditado contra el intrusismo laboral",
+    "Atención telefónica directa con formación técnica en cerrajería"
+  ],
+  "servicios": [
+    "Apertura de puertas sin rotura (urgencias 24h)",
+    "Cambio y sustitución de cerraduras y bombillos de todas las marcas",
+    "Instalación de bombillos y cerrojos de alta seguridad",
+    "Apertura de coches (todas las marcas y modelos)",
+    "Reparación e instalación de cierres metálicos",
+    "Instalación y arreglo de persianas metálicas",
+    "Amaestramiento de llaves para viviendas y comunidades",
+    "Asistencia urgente en desahucios y cambios de cerradura tras robos"
+  ],
+  "resenas_destacadas": [
+    {
+      "autor": "Teresa",
+      "estrellas": 5,
+      "texto": "Equipo muy eficiente ayudándonos con un problema urgente en fin de semana, después de robo en domicilio y necesidad de cambiar cerradura. Juan muy amable y profesional. Lo recomendamos sin duda."
+    },
+    {
+      "autor": "Antonio Córdoba Arroyo",
+      "estrellas": 5,
+      "texto": "Experiencia gratísima. Un Fausto resolutivo, entregado, con experiencia. Y su compañero Juan, eficaz, diligente."
+    }
+  ],
+  "paleta_sugerida": {
+    "primario": "#0B4F8C",
+    "oscuro": "#0F172A",
+    "acento": "#D97706",
+    "fondo": "#FFFFFF",
+    "superficie": "#F8FAFC"
+  }
+}

@@ -1,0 +1,183 @@
+{
+  "seo": {
+    "title": "Cerrajeros urgentes 24h en Córdoba | Fausto Ramos",
+    "description": "Cerrajería urgente 24 horas y 365 días en Córdoba. Llegada en 20–30 minutos, taller móvil equipado y aperturas sin romper la puerta. 4,8★ en Google (178 reseñas)."
+  },
+  "hero": {
+    "titular": "Cerrajeros urgentes 24 horas en Córdoba",
+    "subtitulo": "Cerrajería de urgencia todos los días del año, noches y festivos incluidos. Llegamos en 20 a 30 minutos en Córdoba capital con taller móvil equipado y aperturas limpias que no dañan la puerta.",
+    "cta_principal": "WhatsApp",
+    "cta_secundario": "Llamar ahora"
+  },
+  "propuesta_valor": [
+    "Servicio de urgencia 24 horas y 365 días al año, también noches y festivos",
+    "Llegada en 20–30 minutos en Córdoba capital",
+    "Taller móvil equipado: reposición de material especial en menos de 2 horas",
+    "Aperturas limpias con herramientas profesionales para no dañar la puerta",
+    "Equipo cualificado y acreditado contra el intrusismo laboral",
+    "Nota media de 4,8 sobre 5 en Google, basada en 178 reseñas"
+  ],
+  "servicios": [
+    {
+      "nombre": "Apertura de puertas sin rotura (urgencias 24h)",
+      "descripcion": "Apertura de puertas de vivienda con herramientas profesionales para no dañar la cerradura ni la puerta. Atención de urgencia las 24 horas, también noches, festivos y fines de semana."
+    },
+    {
+      "nombre": "Cambio y sustitución de cerraduras y bombillos",
+      "descripcion": "Sustitución de cerraduras y bombillos de todas las marcas, con taller móvil equipado y reposición de material especial en menos de 2 horas."
+    },
+    {
+      "nombre": "Instalación de bombillos y cerrojos de alta seguridad",
+      "descripcion": "Instalación de bombillos y cerrojos de alta seguridad para reforzar la protección de viviendas y locales en Córdoba."
+    },
+    {
+      "nombre": "Apertura de coches",
+      "descripcion": "Apertura de vehículos de todas las marcas y modelos cuando las llaves se quedan dentro o la cerradura no responde."
+    },
+    {
+      "nombre": "Reparación e instalación de cierres metálicos",
+      "descripcion": "Reparación e instalación de cierres metálicos con personal cualificado y acreditado."
+    },
+    {
+      "nombre": "Instalación y arreglo de persianas metálicas",
+      "descripcion": "Instalación y reparación de persianas metálicas para viviendas y comercios."
+    },
+    {
+      "nombre": "Amaestramiento de llaves para viviendas y comunidades",
+      "descripcion": "Amaestramiento de llaves para viviendas y comunidades de vecinos, para que una sola llave abra los accesos que decidas."
+    },
+    {
+      "nombre": "Asistencia urgente en desahucios y cambios de cerradura tras robos",
+      "descripcion": "Cambio de cerradura urgente tras un robo o por desahucio, con atención inmediata cualquier día del año."
+    }
+  ],
+  "diferenciadores": [
+    "Servicio de urgencia 24 horas y 365 días al año, noches y festivos incluidos",
+    "Llegada en 20–30 minutos en Córdoba capital",
+    "Taller móvil equipado con reposición de material especial en menos de 2 horas",
+    "Aperturas sin romper la puerta, con herramientas profesionales",
+    "Equipo cualificado y acreditado contra el intrusismo laboral",
+    "Atención telefónica directa con formación técnica en cerrajería",
+    "Nota media de 4,8 sobre 5 en Google, basada en 178 reseñas"
+  ],
+  "zonas": [
+    "Córdoba capital (El Brillante, Norte Sierra, Centro, Santa Rosa, Levante, Poniente)",
+    "Alcolea y El Higuerón",
+    "La Carlota y Fernán-Núñez",
+    "Montilla y Aguilar de la Frontera",
+    "Lucena, Cabra y Puente Genil",
+    "Montoro, El Carpio, Villafranca y Posadas",
+    "Resto de la provincia de Córdoba"
+  ],
+  "resenas_destacadas": [
+    {
+      "autor": "Teresa",
+      "texto": "Equipo muy eficiente ayudándonos con un problema urgente en fin de semana, después de robo en domicilio y necesidad de cambiar cerradura. Juan muy amable y profesional. Lo recomendamos sin duda.",
+      "valoracion": 5
+    },
+    {
+      "autor": "Antonio Córdoba Arroyo",
+      "texto": "Experiencia gratísima. Un Fausto resolutivo, entregado, con experiencia. Y su compañero Juan, eficaz, diligente.",
+      "valoracion": 5
+    }
+  ],
+  "nota_media_google": 4.8,
+  "num_resenas": 178,
+  "faq": [
+    {
+      "pregunta": "¿Cuánto tardan en llegar a una urgencia en Córdoba?",
+      "respuesta": "En Córdoba capital la llegada es de 20 a 30 minutos. Atendemos urgencias 24 horas y 365 días al año, también noches y festivos. Llama al +34 618 118 900 o al +34 957 403 123 para confirmar el aviso."
+    },
+    {
+      "pregunta": "¿Rompen la puerta al abrir?",
+      "respuesta": "No. Realizamos aperturas limpias con herramientas profesionales para no dañar la puerta ni la cerradura. Solo cuando el estado de la cerradura lo impide se valora otra solución, explicándolo antes de actuar."
+    },
+    {
+      "pregunta": "¿Atienden robos y cambios de cerradura en fin de semana o de madrugada?",
+      "respuesta": "Sí. El servicio funciona 24 horas y 365 días al año. Tras un robo acudimos para cambiar la cerradura de forma urgente, también en fines de semana y festivos, como recogen las reseñas verificadas de clientes."
+    },
+    {
+      "pregunta": "¿Abren coches?",
+      "respuesta": "Sí, abrimos coches de todas las marcas y modelos cuando las llaves se quedan dentro o la cerradura no responde."
+    },
+    {
+      "pregunta": "¿Trabajan en toda la provincia de Córdoba?",
+      "respuesta": "Sí. Cubrimos Córdoba capital (El Brillante, Norte Sierra, Centro, Santa Rosa, Levante y Poniente), Alcolea y El Higuerón, La Carlota y Fernán-Núñez, Montilla y Aguilar de la Frontera, Lucena, Cabra y Puente Genil, Montoro, El Carpio, Villafranca y Posadas, y el resto de la provincia de Córdoba."
+    },
+    {
+      "pregunta": "¿Cómo pido presupuesto sin sorpresas?",
+      "respuesta": "Llama al +34 618 118 900 o al +34 957 403 123, escribe por WhatsApp al +34 618 118 900 o envía un correo a administracion@multiservicioselsanto.com. Cuéntanos qué ocurre y la dirección: con el taller móvil llevamos el material habitual y reponemos piezas especiales en menos de 2 horas."
+    }
+  ],
+  "contacto": {
+    "telefono": "+34 618 118 900",
+    "telefono_enlace": "tel:+34618118900",
+    "telefono_fijo": "+34 957 403 123",
+    "telefono_fijo_enlace": "tel:+34957403123",
+    "whatsapp": "+34618118900",
+    "whatsapp_url": "https://wa.me/34618118900",
+    "email": "administracion@multiservicioselsanto.com",
+    "direccion_texto": "Calle Zona Verde, 6, Nte. Sierra, 14012 Córdoba, España",
+    "direccion_codigo_postal": "14012",
+    "horario_texto": "Abierto 24 horas · 365 días al año (urgencias, noches y festivos)",
+    "web_actual": "https://cerrajeroscordoba.info/"
+  },
+  "jsonLd": {
+    "@context": "https://schema.org",
+    "@type": ["Locksmith", "LocalBusiness"],
+    "name": "Cerrajeros Córdoba · Fausto Ramos",
+    "alternateName": "Cerrajero Fausto Ramos",
+    "legalName": "Fausto Javier Ramos Paz",
+    "description": "Cerrajería urgente 24 horas y 365 días al año en Córdoba y provincia. Llegada en 20–30 minutos en Córdoba capital, taller móvil equipado, aperturas sin romper la puerta y 4,8 estrellas en 178 reseñas.",
+    "url": "https://cerrajeroscordoba.info/",
+    "telephone": "+34 618 118 900",
+    "email": "administracion@multiservicioselsanto.com",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Calle Zona Verde, 6, Nte. Sierra",
+      "postalCode": "14012",
+      "addressLocality": "Córdoba",
+      "addressRegion": "Córdoba",
+      "addressCountry": "ES"
+    },
+    "areaServed": [
+      { "@type": "Place", "name": "Córdoba capital" },
+      { "@type": "Place", "name": "El Brillante, Córdoba" },
+      { "@type": "Place", "name": "Norte Sierra, Córdoba" },
+      { "@type": "Place", "name": "Centro, Córdoba" },
+      { "@type": "Place", "name": "Santa Rosa, Córdoba" },
+      { "@type": "Place", "name": "Levante, Córdoba" },
+      { "@type": "Place", "name": "Poniente, Córdoba" },
+      { "@type": "Place", "name": "Alcolea" },
+      { "@type": "Place", "name": "El Higuerón" },
+      { "@type": "Place", "name": "La Carlota" },
+      { "@type": "Place", "name": "Fernán-Núñez" },
+      { "@type": "Place", "name": "Montilla" },
+      { "@type": "Place", "name": "Aguilar de la Frontera" },
+      { "@type": "Place", "name": "Lucena" },
+      { "@type": "Place", "name": "Cabra" },
+      { "@type": "Place", "name": "Puente Genil" },
+      { "@type": "Place", "name": "Montoro" },
+      { "@type": "Place", "name": "El Carpio" },
+      { "@type": "Place", "name": "Villafranca" },
+      { "@type": "Place", "name": "Posadas" },
+      { "@type": "Place", "name": "Provincia de Córdoba" }
+    ],
+    "openingHoursSpecification": [
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+        "opens": "00:00",
+        "closes": "23:59"
+      }
+    ],
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": 4.8,
+      "reviewCount": 178,
+      "bestRating": 5,
+      "worstRating": 1
+    },
+    "sameAs": ["https://cerrajeroscordoba.info/"]
+  }
+}
