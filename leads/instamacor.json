@@ -1,0 +1,55 @@
+{
+  "slug": "instamacor",
+  "nombre": "Instamacor",
+  "nicho": "electricista-instalaciones",
+  "ciudad": "Córdoba",
+  "zonas": [
+    "Córdoba capital",
+    "Norte-Sierra",
+    "El Tablero",
+    "El Brillante",
+    "Arruzafilla"
+  ],
+  "direccion": "Zona Norte-Sierra, 14012 Córdoba, España",
+  "telefono": "+34 641 48 13 41",
+  "whatsapp": "+34641481341",
+  "email": "",
+  "horario": "Horario laboral hasta las 18:00 (consultar disponibilidad por teléfono o WhatsApp)",
+  "eslogan": "Tu electricista e instalador de confianza en Córdoba",
+  "servicios": [
+    "Instalaciones y reparaciones eléctricas en viviendas",
+    "Instalación de ventiladores de techo",
+    "Instalación de mamparas de cuarto de baño",
+    "Montaje e instalaciones técnicas en el hogar (baños y cocinas)"
+  ],
+  "diferenciadores": [
+    "Valoración perfecta de 5,0★ en Google con 25 reseñas verificadas",
+    "Trato directo, amable y cercano con Juan, sin intermediarios",
+    "Puntualidad, formalidad y acabados limpios en cada trabajo",
+    "Servicio a domicilio en Córdoba capital y zona Norte-Sierra"
+  ],
+  "nota_media_google": 5.0,
+  "num_resenas": 25,
+  "resenas_destacadas": [
+    {
+      "autor": "Familia Ruiz Arenas",
+      "texto": "Excelente profesional. Trabajo impecable. A partir de ahora es nuestro electricista de confianza. Totalmente recomendable.",
+      "valoracion": 5
+    },
+    {
+      "autor": "Familia Carmona",
+      "texto": "Nos acaban de instalar una mampara para cuarto de baño. Ha quedado perfecta. Juan es muy buen profesional, puntual y formal. Recomiendo sus servicios sin dudarlo.",
+      "valoracion": 5
+    },
+    {
+      "autor": "Montse Gosalbez",
+      "texto": "He quedado muy contenta con la instalación de los ventiladores de techo. Muy profesional y excelente trabajo. Muy recomendable.",
+      "valoracion": 5
+    },
+    {
+      "autor": "Esther Ranchal Crespo",
+      "texto": "Un trabajador muy amable y atento, muy contenta con el trabajo.",
+      "valoracion": 5
+    }
+  ]
+}
