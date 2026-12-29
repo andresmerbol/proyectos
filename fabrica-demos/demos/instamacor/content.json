@@ -1,0 +1,144 @@
+{
+  "seo": {
+    "title": "Electricista e instalador en Córdoba | Instamacor",
+    "description": "Electricista e instalador en Córdoba capital y Norte-Sierra. 5,0★ en Google (25 reseñas). Trato directo con Juan. Pide presupuesto por WhatsApp."
+  },
+  "hero": {
+    "titular": "Tu electricista e instalador de confianza en Córdoba",
+    "subtitulo": "Instalaciones eléctricas, ventiladores de techo y mamparas de baño a domicilio en Córdoba capital y Norte-Sierra. Trato directo con Juan, puntualidad y 5,0★ en Google.",
+    "cta_principal": "WhatsApp",
+    "cta_secundario": "Llamar ahora"
+  },
+  "propuesta_valor": [
+    "Trato directo con Juan desde el primer mensaje hasta finalizar el trabajo, sin intermediarios",
+    "Valoración perfecta de 5,0★ en Google avalada por 25 reseñas verificadas",
+    "Puntualidad, formalidad y acabados limpios en cada vivienda",
+    "Servicio a domicilio en Córdoba capital, Norte-Sierra, El Tablero, El Brillante y Arruzafilla"
+  ],
+  "servicios": [
+    {
+      "nombre": "Instalaciones y reparaciones eléctricas en viviendas",
+      "descripcion": "Ejecución de instalaciones eléctricas domésticas y resolución de averías con seguridad, orden y trato directo."
+    },
+    {
+      "nombre": "Instalación de ventiladores de techo",
+      "descripcion": "Montaje firme, nivelado y conexión segura de ventiladores de techo en salones y dormitorios para tu confort diario."
+    },
+    {
+      "nombre": "Instalación de mamparas de cuarto de baño",
+      "descripcion": "Colocación precisa y estanca de mamparas de baño con ajuste limpio para estrenar ducha o bañera sin filtraciones."
+    },
+    {
+      "nombre": "Montaje e instalaciones técnicas en el hogar (baños y cocinas)",
+      "descripcion": "Montajes e instalaciones prácticas en baños y cocinas realizados con formalidad, puntualidad y cuidado por cada detalle."
+    }
+  ],
+  "diferenciadores": [
+    "Valoración de 5,0★ en Google basada en 25 reseñas reales de clientes en Córdoba",
+    "Trato cercano, amable y directo con Juan, sin intermediarios",
+    "Puntualidad estricta, formalidad y limpieza en cada intervención",
+    "Desplazamiento a domicilio por Córdoba capital y toda la zona Norte-Sierra"
+  ],
+  "zonas": [
+    "Córdoba capital",
+    "Norte-Sierra",
+    "El Tablero",
+    "El Brillante",
+    "Arruzafilla"
+  ],
+  "resenas_destacadas": [
+    {
+      "autor": "Familia Ruiz Arenas",
+      "texto": "Excelente profesional. Trabajo impecable. A partir de ahora es nuestro electricista de confianza. Totalmente recomendable.",
+      "valoracion": 5
+    },
+    {
+      "autor": "Familia Carmona",
+      "texto": "Nos acaban de instalar una mampara para cuarto de baño. Ha quedado perfecta. Juan es muy buen profesional, puntual y formal. Recomiendo sus servicios sin dudarlo.",
+      "valoracion": 5
+    },
+    {
+      "autor": "Montse Gosalbez",
+      "texto": "He quedado muy contenta con la instalación de los ventiladores de techo. Muy profesional y excelente trabajo. Muy recomendable.",
+      "valoracion": 5
+    },
+    {
+      "autor": "Esther Ranchal Crespo",
+      "texto": "Un trabajador muy amable y atento, muy contenta con el trabajo.",
+      "valoracion": 5
+    }
+  ],
+  "nota_media_google": 5.0,
+  "num_resenas": 25,
+  "faq": [
+    {
+      "pregunta": "¿Qué trabajos realiza Instamacor en Córdoba?",
+      "respuesta": "Instamacor realiza instalaciones y reparaciones eléctricas en viviendas, instalación de ventiladores de techo, colocación de mamparas de cuarto de baño y montajes técnicos en baños y cocinas en Córdoba. Cada trabajo se atiende a domicilio con trato directo con Juan."
+    },
+    {
+      "pregunta": "¿En qué zonas presta servicio Instamacor?",
+      "respuesta": "Instamacor trabaja a domicilio en Córdoba capital y la zona Norte-Sierra, incluyendo El Tablero, El Brillante y Arruzafilla. Puedes confirmar disponibilidad para tu domicilio escribiendo por WhatsApp o llamando al +34 641 48 13 41."
+    },
+    {
+      "pregunta": "¿Cuál es el horario de atención de Instamacor?",
+      "respuesta": "El horario laboral de Instamacor es hasta las 18:00, con disponibilidad sujeta a consulta previa por teléfono o WhatsApp. Para concertar visita o resolver dudas, llama o escribe dentro de esa franja horaria."
+    },
+    {
+      "pregunta": "¿Cómo puedo pedir presupuesto o cita con Instamacor?",
+      "respuesta": "Puedes contactar directamente con Juan llamando al +34 641 48 13 41 o enviando un mensaje por WhatsApp al mismo número. Al no haber intermediarios, tratas el trabajo y acuerdas la cita directamente con el profesional."
+    },
+    {
+      "pregunta": "¿Instala Instamacor ventiladores de techo y mamparas de baño a domicilio?",
+      "respuesta": "Sí, Instamacor instala ventiladores de techo y mamparas de cuarto de baño a domicilio en viviendas de Córdoba capital y Norte-Sierra. También lleva a cabo montajes e instalaciones técnicas en baños y cocinas."
+    },
+    {
+      "pregunta": "¿Qué valoración tiene Instamacor en Google?",
+      "respuesta": "Instamacor tiene una nota media de 5,0 sobre 5 en Google basada en 25 reseñas verificadas de clientes en Córdoba. Las opiniones destacan la puntualidad, la formalidad, el trato amable y el acabado impecable de Juan."
+    }
+  ],
+  "contacto": {
+    "telefono": "+34 641 48 13 41",
+    "telefono_enlace": "tel:+34641481341",
+    "whatsapp": "+34641481341",
+    "whatsapp_url": "https://wa.me/34641481341",
+    "email": "instamacor@gmail.com",
+    "direccion_texto": "Zona Norte-Sierra, 14012 Córdoba, España",
+    "horario_texto": "Horario laboral hasta las 18:00 (consultar disponibilidad por teléfono o WhatsApp)",
+    "instagram": "https://www.instagram.com/instamacor/",
+    "facebook": "https://www.facebook.com/instamacor"
+  },
+  "jsonLd": {
+    "@context": "https://schema.org",
+    "@type": "Electrician",
+    "name": "Instamacor",
+    "description": "Electricista e instalador a domicilio en Córdoba capital y Norte-Sierra: instalaciones eléctricas en viviendas, ventiladores de techo, mamparas de baño y montajes en baños y cocinas.",
+    "telephone": "+34 641 48 13 41",
+    "email": "instamacor@gmail.com",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Zona Norte-Sierra",
+      "postalCode": "14012",
+      "addressLocality": "Córdoba",
+      "addressRegion": "Córdoba",
+      "addressCountry": "ES"
+    },
+    "areaServed": [
+      { "@type": "Place", "name": "Córdoba capital" },
+      { "@type": "Place", "name": "Norte-Sierra, Córdoba" },
+      { "@type": "Place", "name": "El Tablero, Córdoba" },
+      { "@type": "Place", "name": "El Brillante, Córdoba" },
+      { "@type": "Place", "name": "Arruzafilla, Córdoba" }
+    ],
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": 5.0,
+      "reviewCount": 25,
+      "bestRating": 5,
+      "worstRating": 1
+    },
+    "sameAs": [
+      "https://www.instagram.com/instamacor/",
+      "https://www.facebook.com/instamacor"
+    ]
+  }
+}

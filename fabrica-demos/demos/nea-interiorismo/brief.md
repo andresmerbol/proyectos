@@ -1,0 +1,15 @@
+# Brief — Nea Interiorismo (nea-interiorismo)
+- Negocio: estudio de interiorismo y reformas en Centro, Córdoba.
+- Nicho: reformas-interiorismo. Zonas: Córdoba y Costa del Sol.
+- Dirección: P.º de la Victoria, 27, Centro, 14004 Córdoba.
+- Contacto: SIN WhatsApp público. CTAs: mailto:hola@neainteriorismo.com ("Solicitar cita por email") y tel:+34957749470 ("Llamar al estudio"). Secundario: Instagram https://www.instagram.com/neainteriorismo.
+- Servicios: proyectos interiorismo viviendas/negocios, reformas integrales y coordinación de obra, cocinas, baños, amueblamiento integral.
+- Diferenciadores: asesoramiento cercano, coordinación integral, servicio post-obra, Córdoba + Costa del Sol.
+- Resenas: 4,4/5, 33 en Google. Destacadas: Francesca Derito (cocina, Yasmine), Rafa Gamboa (post-obra ejemplar), Carmen P. (trato cercano).
+- Eslogan lead: "Reformas con alma. Diseñamos tu bienestar."
+- Ajustes schema (sin inventar): nicho reformas-interiorismo no en enum -> "oficios"; zonas -> zona_servicio; direccion texto -> calle/CP/ciudad/provincia; horario texto libre -> no parseable, se muestra literal, sin openingHours; servicios strings -> {nombre,descripcion sintetizada del propio nombre}; whatsapp "" -> omitir.
+- Ángulo comercial: estudio editorial y elegante, no obra. Proceso ordenado: cita en estudio -> proyecto -> coordinación de obra -> entrega -> servicio posterior.
+- Paleta: marfil cálido #F7F3EE, tinta #1E1B18, terracota/bronce #A66E4A, piedra #E8DFD3, salvia suave #7A7F6E.
+- Tipografía: serif editorial (Cormorant Garamond / Fraunces) + sans limpia (Inter/Jost).
+- Estructura: header sobrio, hero editorial conitular grande, propuesta, servicios numerados, diferenciadores, zonas, reseñas, FAQ, contacto con cita por email/llamada, footer. Mobile-first, CTAs visibles.
+- Fotos: usar Unsplash interiorismo (URLs conocidas, sin inventar logos/datos).

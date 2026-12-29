@@ -1,0 +1,73 @@
+{
+  "slug": "reformas-vega-del-henares",
+  "nombre": "Reformas Vega del Henares",
+  "nicho": "oficios",
+  "ciudad": "Alcalá de Henares",
+  "zona_servicio": [
+    "Alcalá de Henares",
+    "Torrejón de Ardoz",
+    "San Fernando de Henares",
+    "Coslada",
+    "Guadalajara"
+  ],
+  "telefono": "+34 912 345 678",
+  "whatsapp": "+34612345678",
+  "email": "hola@reformasvegaejemplo.es",
+  "direccion": {
+    "calle": "Calle Mayor 24",
+    "codigo_postal": "28801",
+    "ciudad": "Alcalá de Henares",
+    "provincia": "Madrid",
+    "pais": "España"
+  },
+  "horario": {
+    "lunes_viernes": "08:30-19:30",
+    "sabados": "09:00-14:00",
+    "domingos_y_festivos": "Cerrado"
+  },
+  "servicios": [
+    {
+      "nombre": "Reformas integrales de vivienda",
+      "descripcion": "Renovación completa de pisos y casas con coordinación de todos los oficios y entrega con limpieza final."
+    },
+    {
+      "nombre": "Reformas de cocinas",
+      "descripcion": "Distribución nueva, mobiliario a medida, encimeras y fontanería y electricidad adaptadas a la normativa vigente."
+    },
+    {
+      "nombre": "Reformas de baños",
+      "descripcion": "Duchas de obra, plato de ducha, alicatado y grifería nueva, con mejora de accesibilidad para personas mayores."
+    },
+    {
+      "nombre": "Pintura y renovación de interiores",
+      "descripcion": "Pintura de paredes y techos, reparación de humedades y renovación de suelos sin necesidad de obra mayor."
+    }
+  ],
+  "diferenciadores": [
+    "Presupuesto detallado por partidas en un plazo máximo de 48 horas laborables",
+    "Un único interlocutor durante toda la obra, con parte diario por WhatsApp",
+    "Equipo propio de albañilería, fontanería y electricidad, sin subcontratas por partidas",
+    "Garantía escrita de 2 años en mano de obra y materiales instalados"
+  ],
+  "resenas_destacadas": [
+    {
+      "autor": "Carmen R.",
+      "texto": "Nos reformaron la cocina y el baño en tres semanas. Cada mañana recibíamos fotos del avance y el presupuesto se cumplió al euro.",
+      "valoracion": 5
+    },
+    {
+      "autor": "Javier M.",
+      "texto": "Pidieron presupuesto en martes y el jueves ya lo teníamos detallado. La obra quedó limpia y sin sorpresas en la factura final.",
+      "valoracion": 5
+    },
+    {
+      "autor": "Lucía F.",
+      "texto": "Cambiaron la bañera por una ducha accesible para mi madre. Trato muy cercano y acabados de mucha calidad.",
+      "valoracion": 4.5
+    }
+  ],
+  "nota_media_google": 4.8,
+  "num_resenas": 127,
+  "colores_preferidos": ["#0F3B4D", "#E9A23B", "#F7F3EC"],
+  "notas_comerciales": "Cliente ideal: propietarios de viviendas de 25 a 40 años en el corredor del Henares que necesitan reformar cocina o baño. CTA prioritaria: WhatsApp con foto del espacio a reformar. Objeción frecuente: miedo a desviaciones de presupuesto; destacar presupuesto por partidas y parte diario."
+}
