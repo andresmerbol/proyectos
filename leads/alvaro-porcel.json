@@ -1,0 +1,50 @@
+{
+  "slug": "alvaro-porcel",
+  "nombre": "Álvaro Porcel · Reformas Integrales",
+  "nicho": "reformas-integrales",
+  "ciudad": "Córdoba",
+  "zonas": [
+    "Córdoba capital",
+    "Zona Noroeste",
+    "Viviendas, locales y comunidades en Córdoba"
+  ],
+  "direccion": "C/ Marqués de Guadalcázar, 4, Local, Noroeste, 14006 Córdoba, España",
+  "telefono": "+34 658 63 64 57",
+  "whatsapp": "+34658636457",
+  "email": "info@alvaroporcel.com",
+  "instagram": "https://www.instagram.com/alvaro_porcel_reformista/",
+  "horario": "Horario laboral hasta las 19:00 (consultar cita previa)",
+  "eslogan": "Más de 20 años transformando viviendas, locales y comunidades en Córdoba",
+  "servicios": [
+    "Reformas integrales de viviendas y hogares",
+    "Reformas de baños y cocinas",
+    "Reformas de locales comerciales",
+    "Reformas y mantenimiento en comunidades",
+    "Pequeñas obras y mejoras a medida"
+  ],
+  "diferenciadores": [
+    "Más de 20 años de experiencia en el sector de la reforma integral en Córdoba",
+    "4,8★ en Google con 23 reseñas verificadas",
+    "Trato llano, presupuesto claro sin sorpresas y cumplimiento de plazos",
+    "Equipo propio (Álvaro y su equipo) cuidando limpieza y acabados"
+  ],
+  "nota_media_google": 4.8,
+  "num_resenas": 23,
+  "resenas_destacadas": [
+    {
+      "autor": "Isabel R",
+      "texto": "Nos han tratado fenomenal, muy eficientes y han hecho todo lo posible para hacerlo bien y rápido. Muy amables y siempre dispuestos a dar una opinión sincera y honesta. Tanto Álvaro como Fabio chapó, excelentes profesionales.",
+      "valoracion": 5
+    },
+    {
+      "autor": "Jorge Extremera",
+      "texto": "Pues nuestra experiencia con alvaro fue muy especial..es una persona muy llana.con las cosas muy claras y sin sorpresas .lo que mas nos gustó es que acabo en el tiempo acordado .todo muy limpio .nos restauro toda la casa..solo puedo decir gracias gracias gracias a Álvaro y su equipo",
+      "valoracion": 5
+    },
+    {
+      "autor": "Rebeca Fernández Ruiz",
+      "texto": "Super profesionales, trabajos bien ejecutados y a precios competitivos. Muy contentos con el resultado de la reforma en casa",
+      "valoracion": 5
+    }
+  ]
+}

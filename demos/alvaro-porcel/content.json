@@ -1,0 +1,207 @@
+{
+  "seo": {
+    "title": "Reformas integrales en Córdoba | Álvaro Porcel",
+    "description": "Reformas integrales de viviendas, baños, cocinas y locales en Córdoba. Más de 20 años de experiencia y 4,8★ en Google. Pide presupuesto por WhatsApp."
+  },
+  "hero": {
+    "titular": "Reformas integrales en Córdoba con más de 20 años de oficio",
+    "subtitulo": "Viviendas, baños, cocinas, locales comerciales y comunidades. Trato llano, presupuesto claro sin sorpresas y plazos que se cumplen. 4,8★ en Google con 23 reseñas verificadas.",
+    "cta_principal": "WhatsApp",
+    "cta_secundario": "Llamar ahora"
+  },
+  "propuesta_valor": [
+    "Más de 20 años de experiencia en reformas integrales en Córdoba",
+    "Trato llano y presupuesto claro sin sorpresas antes de empezar",
+    "Cumplimiento de los plazos acordados en cada obra",
+    "Equipo propio (Álvaro y su equipo) cuidando limpieza y acabados"
+  ],
+  "servicios": [
+    {
+      "nombre": "Reformas integrales de viviendas y hogares",
+      "descripcion": "Reforma completa de tu casa con un solo equipo, desde el primer día hasta la entrega limpia y terminada."
+    },
+    {
+      "nombre": "Reformas de baños y cocinas",
+      "descripcion": "Renovación de baños y cocinas con acabados cuidados y plazos claros, sin sorpresas en el presupuesto."
+    },
+    {
+      "nombre": "Reformas de locales comerciales",
+      "descripcion": "Acondicionamiento de locales en Córdoba para adaptarlos a tu negocio con ejecución rápida y limpia."
+    },
+    {
+      "nombre": "Reformas y mantenimiento en comunidades",
+      "descripcion": "Trabajos de reforma y mantenimiento para comunidades de vecinos con trato directo y cumplimiento de plazos."
+    },
+    {
+      "nombre": "Pequeñas obras y mejoras a medida",
+      "descripcion": "Arreglos y mejoras puntuales en tu vivienda o local resueltos por el mismo equipo de siempre."
+    }
+  ],
+  "bloques": [
+    {
+      "nombre": "Hogares y viviendas",
+      "descripcion": "Reformas integrales de viviendas en Córdoba, con equipo propio, limpieza y acabados cuidados."
+    },
+    {
+      "nombre": "Baños y cocinas",
+      "descripcion": "Reforma de baños y cocinas con presupuesto claro y plazos acordados antes de empezar."
+    },
+    {
+      "nombre": "Locales comerciales",
+      "descripcion": "Reformas de locales comerciales adaptadas a las necesidades de cada negocio."
+    },
+    {
+      "nombre": "Comunidades",
+      "descripcion": "Reformas y mantenimiento en comunidades de vecinos con trato directo y seriedad."
+    }
+  ],
+  "sobre_nosotros": {
+    "titular": "Más de 20 años transformando viviendas, locales y comunidades en Córdoba",
+    "texto": "Álvaro Porcel dirige un equipo propio con más de 20 años de experiencia en reformas integrales. El trabajo se hace con trato llano, presupuesto claro sin sorpresas y cumplimiento de los plazos acordados.",
+    "pilares": [
+      {
+        "titulo": "Trato llano y presupuesto claro",
+        "descripcion": "Hablamos claro desde el principio: presupuesto sin sorpresas y atención directa, sin intermediarios."
+      },
+      {
+        "titulo": "Plazos que se cumplen",
+        "descripcion": "Acordamos la fecha de entrega y la respetamos. Los clientes lo destacan: se acabó en el tiempo acordado."
+      },
+      {
+        "titulo": "Equipo propio y acabados cuidados",
+        "descripcion": "Álvaro y su equipo ejecutan la obra cuidando la limpieza y el detalle de cada acabado."
+      }
+    ]
+  },
+  "casos": [
+    {
+      "titulo": "Reforma integral de vivienda",
+      "tipo": "Hogares y viviendas",
+      "descripcion": "Reforma completa de una vivienda en Córdoba, con restauración de la casa y entrega limpia en el plazo acordado.",
+      "imagen": "/casos/caso-1.jpg",
+      "imagen_alt": "Reforma integral de vivienda realizada por Álvaro Porcel en Córdoba"
+    },
+    {
+      "titulo": "Reforma de baño y cocina",
+      "tipo": "Baños y cocinas",
+      "descripcion": "Renovación de baño y cocina con acabados cuidados y presupuesto cerrado sin sorpresas.",
+      "imagen": "/casos/caso-2.jpg",
+      "imagen_alt": "Reforma de baño y cocina realizada por Álvaro Porcel en Córdoba"
+    },
+    {
+      "titulo": "Reforma de local comercial",
+      "tipo": "Locales comerciales",
+      "descripcion": "Acondicionamiento de local comercial en Córdoba por el equipo de Álvaro Porcel.",
+      "imagen": "/casos/caso-3.jpg",
+      "imagen_alt": "Reforma de local comercial realizada por Álvaro Porcel en Córdoba"
+    }
+  ],
+  "diferenciadores": [
+    "Más de 20 años de experiencia en reforma integral en Córdoba",
+    "4,8★ en Google con 23 reseñas verificadas",
+    "Trato llano, presupuesto claro sin sorpresas y cumplimiento de plazos",
+    "Equipo propio (Álvaro y su equipo) cuidando limpieza y acabados"
+  ],
+  "zonas": [
+    "Córdoba capital",
+    "Zona Noroeste",
+    "Viviendas, locales y comunidades en Córdoba"
+  ],
+  "resenas_destacadas": [
+    {
+      "autor": "Isabel R",
+      "texto": "Nos han tratado fenomenal, muy eficientes y han hecho todo lo posible para hacerlo bien y rápido. Muy amables y siempre dispuestos a dar una opinión sincera y honesta. Tanto Álvaro como Fabio chapó, excelentes profesionales.",
+      "valoracion": 5
+    },
+    {
+      "autor": "Jorge Extremera",
+      "texto": "Pues nuestra experiencia con alvaro fue muy especial..es una persona muy llana.con las cosas muy claras y sin sorpresas .lo que mas nos gustó es que acabo en el tiempo acordado .todo muy limpio .nos restauro toda la casa..solo puedo decir gracias gracias gracias a Álvaro y su equipo",
+      "valoracion": 5
+    },
+    {
+      "autor": "Rebeca Fernández Ruiz",
+      "texto": "Super profesionales, trabajos bien ejecutados y a precios competitivos. Muy contentos con el resultado de la reforma en casa",
+      "valoracion": 5
+    }
+  ],
+  "nota_media_google": 4.8,
+  "num_resenas": 23,
+  "faq": [
+    {
+      "pregunta": "¿Qué tipo de reformas hace Álvaro Porcel en Córdoba?",
+      "respuesta": "Álvaro Porcel realiza reformas integrales de viviendas y hogares, reformas de baños y cocinas, reformas de locales comerciales, trabajos de reforma y mantenimiento en comunidades, y pequeñas obras y mejoras a medida en Córdoba. Todo lo ejecuta con equipo propio y más de 20 años de experiencia."
+    },
+    {
+      "pregunta": "¿En qué zonas de Córdoba trabaja Álvaro Porcel?",
+      "respuesta": "Álvaro Porcel trabaja en Córdoba capital y en la zona Noroeste, donde tiene su local en C/ Marqués de Guadalcázar, 4, Local. Realiza reformas en viviendas, locales y comunidades. Puedes confirmar la disponibilidad para tu proyecto escribiendo por WhatsApp o llamando al +34 658 63 64 57."
+    },
+    {
+      "pregunta": "¿Cuál es el horario de atención de Álvaro Porcel?",
+      "respuesta": "El horario laboral de Álvaro Porcel es hasta las 19:00, con cita previa. Para concertar una visita o resolver dudas, llama al +34 658 63 64 57 o escribe por WhatsApp."
+    },
+    {
+      "pregunta": "¿Cómo puedo pedir presupuesto a Álvaro Porcel?",
+      "respuesta": "Puedes pedir presupuesto llamando al +34 658 63 64 57, escribiendo por WhatsApp al mismo número o enviando un correo a info@alvaroporcel.com. El presupuesto es claro y sin sorpresas, y se acuerda antes de empezar la obra."
+    },
+    {
+      "pregunta": "¿Cuánta experiencia tiene Álvaro Porcel en reformas?",
+      "respuesta": "Álvaro Porcel cuenta con más de 20 años de experiencia en el sector de la reforma integral en Córdoba. Su equipo propio cuida la limpieza, los acabados y el cumplimiento de los plazos acordados."
+    },
+    {
+      "pregunta": "¿Qué valoración tiene Álvaro Porcel en Google?",
+      "respuesta": "Álvaro Porcel tiene una nota media de 4,8 sobre 5 en Google basada en 23 reseñas verificadas de clientes. Las opiniones destacan el trato llano, los presupuestos sin sorpresas, el cumplimiento de plazos y la limpieza del trabajo."
+    },
+    {
+      "pregunta": "¿Álvaro Porcel hace reformas en comunidades de vecinos y locales comerciales?",
+      "respuesta": "Sí. Álvaro Porcel realiza reformas y mantenimiento en comunidades de vecinos, así como reformas de locales comerciales en Córdoba. Puedes consultar tu caso por WhatsApp o llamando al +34 658 63 64 57."
+    },
+    {
+      "pregunta": "¿Dónde está el local de Álvaro Porcel en Córdoba?",
+      "respuesta": "El local de Álvaro Porcel está en C/ Marqués de Guadalcázar, 4, Local, zona Noroeste, 14006 Córdoba. El horario laboral es hasta las 19:00, con cita previa."
+    }
+  ],
+  "contacto": {
+    "telefono": "+34 658 63 64 57",
+    "telefono_enlace": "tel:+34658636457",
+    "whatsapp": "+34658636457",
+    "whatsapp_url": "https://wa.me/34658636457",
+    "email": "info@alvaroporcel.com",
+    "direccion_texto": "C/ Marqués de Guadalcázar, 4, Local, Noroeste, 14006 Córdoba, España",
+    "horario_texto": "Horario laboral hasta las 19:00 (consultar cita previa)",
+    "instagram": "https://www.instagram.com/alvaro_porcel_reformista/"
+  },
+  "jsonLd": {
+    "@context": "https://schema.org",
+    "@type": "HomeAndConstructionBusiness",
+    "name": "Álvaro Porcel · Reformas Integrales",
+    "description": "Reformas integrales de viviendas, baños, cocinas, locales comerciales y comunidades en Córdoba, con más de 20 años de experiencia.",
+    "telephone": "+34 658 63 64 57",
+    "email": "info@alvaroporcel.com",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "C/ Marqués de Guadalcázar, 4, Local, Noroeste",
+      "postalCode": "14006",
+      "addressLocality": "Córdoba",
+      "addressRegion": "Córdoba",
+      "addressCountry": "ES"
+    },
+    "areaServed": [
+      { "@type": "Place", "name": "Córdoba capital" },
+      { "@type": "Place", "name": "Zona Noroeste, Córdoba" }
+    ],
+    "openingHoursSpecification": {
+      "@type": "OpeningHoursSpecification",
+      "description": "Horario laboral hasta las 19:00 (consultar cita previa)"
+    },
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": 4.8,
+      "reviewCount": 23,
+      "bestRating": 5,
+      "worstRating": 1
+    },
+    "sameAs": [
+      "https://www.instagram.com/alvaro_porcel_reformista/"
+    ]
+  }
+}
