@@ -9,7 +9,7 @@ Pipeline ligero para crear, verificar y desplegar webs estáticas profesionales 
 - El build, Playwright, capturas (`desktop.png`, `mobile.png`, `preview-comercial.png`) y `qa-report.md` se ejecutan con `node scripts/cerrar-demo.mjs <slug>` (el hook `Stop` lo lanza automáticamente si hubo cambios en `src/` o `content.json`).
 - Despliegue gratis y generación de mensajes de contacto: `node scripts/desplegar-demo.mjs <slug>`.
 - Modo demo obligatorio: incluye `const DEMO_MODE = true;` en `src/pages/index.astro` (añade `<meta name="robots" content="noindex, nofollow" />`, banda discreta de demostración temporal y simula el envío de formularios sin hacer POST real hasta pasar a `false`).
-
+- **Seguridad basica (siempre, incluso en demos):** Nunca escribas API keys, tokens, contrasenas ni credenciales en el codigo, en content.json ni en public/. Usa siempre variables de entorno (.env ignorado en Git) y manten rel="noopener noreferrer" en todo target="_blank".
 ## Reglas de diseño y conversión
 - **Estética:** diseño editorial cuidado y distinto según nicho, mobile-first, sin aspecto genérico.
 - **CTAs principales:** si el lead tiene WhatsApp, usa botones visibles de WhatsApp + llamada. Si NO tiene WhatsApp público, usa `mailto:` + `tel:` (+ redes sociales o formulario si existen).
@@ -26,4 +26,4 @@ Pipeline ligero para crear, verificar y desplegar webs estáticas profesionales 
 4. Diseña y escribe `demos/<slug>/src/pages/index.astro` aplicando `frontend-design` y las reglas de diseño y conversión de este documento.
 5. Al terminar, el hook `Stop` compila y actualiza `entrega/preview-comercial.png` y `entrega/qa-report.md`. Si reporta fallo, corrige (máx. 2 rondas).
 6. Devuelve resumen conciso: estado del QA, ruta de `preview-comercial.png` y el comando `node scripts/desplegar-demo.mjs <slug>`.
-- **Seguridad basica (siempre, incluso en demos):** Nunca escribas API keys, tokens, contrasenas ni credenciales en el codigo, en content.json ni en public/. Usa siempre variables de entorno (.env ignorado en Git) y manten rel="noopener noreferrer" en todo target="_blank".
+
