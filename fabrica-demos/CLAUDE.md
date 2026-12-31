@@ -26,3 +26,4 @@ Pipeline ligero para crear, verificar y desplegar webs estáticas profesionales 
 4. Diseña y escribe `demos/<slug>/src/pages/index.astro` aplicando `frontend-design` y las reglas de diseño y conversión de este documento.
 5. Al terminar, el hook `Stop` compila y actualiza `entrega/preview-comercial.png` y `entrega/qa-report.md`. Si reporta fallo, corrige (máx. 2 rondas).
 6. Devuelve resumen conciso: estado del QA, ruta de `preview-comercial.png` y el comando `node scripts/desplegar-demo.mjs <slug>`.
+- **Seguridad basica (siempre, incluso en demos):** Nunca escribas API keys, tokens, contrasenas ni credenciales en el codigo, en content.json ni en public/. Usa siempre variables de entorno (.env ignorado en Git) y manten rel="noopener noreferrer" en todo target="_blank".
